@@ -1,12 +1,19 @@
 package echo.music.iad1tya.ui.component
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -140,10 +147,30 @@ fun AppNavigationRail(
         },
         interactionSource = interactionSource,
         icon = {
-          Icon(
-            painter = painterResource(id = iconRes),
-            contentDescription = stringResource(screen.titleId),
-          )
+          if (isSelected) {
+            // Violet pill behind the active tab, as in the Loopify design.
+            Box(
+              modifier =
+                Modifier.clip(CircleShape)
+                  .background(MaterialTheme.colorScheme.primary)
+                  .padding(horizontal = 14.dp, vertical = 5.dp),
+              contentAlignment = Alignment.Center,
+            ) {
+              Icon(
+                painter = painterResource(id = iconRes),
+                contentDescription = stringResource(screen.titleId),
+                tint = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier.size(22.dp),
+              )
+            }
+          } else {
+            Icon(
+              painter = painterResource(id = iconRes),
+              contentDescription = stringResource(screen.titleId),
+              tint = MaterialTheme.colorScheme.onSurfaceVariant,
+              modifier = Modifier.size(22.dp),
+            )
+          }
         },
       )
     }
@@ -281,6 +308,9 @@ fun AppNavigationBar(
     modifier = navModifier,
     containerColor = containerColor,
     contentColor = contentColor,
+    // Loopify: flat dark bar; the selected tab is picked out by a violet pill behind
+    // the icon instead of Material's default tonal surface.
+    tonalElevation = 0.dp,
   ) {
     navigationItems.forEach { screen ->
       val isSelected =

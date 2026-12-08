@@ -3205,7 +3205,10 @@ fun BottomSheetPlayer(
 
               Box(
                 modifier =
-                  Modifier.size(100.dp).clip(RoundedCornerShape(playPauseRoundness)).clickable(
+                  Modifier.size(100.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary)
+                    .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                   ) {
@@ -3241,8 +3244,8 @@ fun BottomSheetPlayer(
                       },
                     ),
                   contentDescription = null,
-                  colorFilter = ColorFilter.tint(TextBackgroundColor),
-                  modifier = Modifier.align(Alignment.Center).size(72.dp),
+                  colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onPrimary),
+                  modifier = Modifier.align(Alignment.Center).size(56.dp),
                 )
               }
 
