@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
@@ -93,6 +94,7 @@ import echo.music.iad1tya.viewmodels.MoodAndGenresViewModel
 import java.net.URLEncoder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 
 data class AppleMusicCategory(
@@ -322,6 +324,13 @@ fun SearchScreen(
   var query by
     rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
   val pauseSearchHistory by rememberPreference(PauseSearchHistoryKey, defaultValue = false)
+  // Recent searches, shown as chips under the field the way the design does it. Hidden when the
+  // user has turned history off, since then there is nothing to show.
+  val recentSearches by
+    remember(pauseSearchHistory) {
+        if (pauseSearchHistory) flowOf(emptyList()) else database.searchHistory()
+      }
+      .collectAsState(initial = emptyList())
 
   var searchActive by rememberSaveable { mutableStateOf(false) }
   var showSearchContent by remember { mutableStateOf(false) }
@@ -435,14 +444,22 @@ fun SearchScreen(
                 .padding(top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            Text(
-              text = stringResource(R.string.search),
-              style =
-                MaterialTheme.typography.titleLarge.copy(
-                  fontWeight = FontWeight.Bold,
-                  fontSize = 24.sp,
-                ),
-            )
+            Column {
+              Text(
+                text = stringResource(R.string.search),
+                style =
+                  MaterialTheme.typography.titleLarge.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 24.sp,
+                  ),
+              )
+              Text(
+                text = "Find songs, artists, albums and moods",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 2.dp),
+              )
+            }
           }
         }
 
@@ -660,6 +677,66 @@ fun SearchScreen(
           verticalArrangement = Arrangement.spacedBy(12.dp),
           modifier = Modifier.fillMaxSize(),
         ) {
+          // Recent searches: the fastest path back to what you were listening for, and the one
+          // thing the design puts directly under the field.
+          val recentQueries = recentSearches.map { it.query }.filter { it.isNotBlank() }.distinct()
+          if (recentQueries.isNotEmpty()) {
+            item(key = "recent_searches", span = { GridItemSpan(maxLineSpan) }) {
+              Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                  text = "Recent searches",
+                  style = MaterialTheme.typography.titleSmall,
+                  fontWeight = FontWeight.SemiBold,
+                  color = MaterialTheme.colorScheme.onSurface,
+                  modifier = Modifier.padding(bottom = 8.dp),
+                )
+                androidx.compose.foundation.layout.FlowRow(
+                  horizontalArrangement = Arrangement.spacedBy(8.dp),
+                  verticalArrangement = Arrangement.spacedBy(8.dp),
+                  modifier = Modifier.fillMaxWidth(),
+                ) {
+                  recentQueries.take(8).forEach { recentQuery ->
+                    Surface(
+                      shape = CircleShape,
+                      color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                      onClick = { onSearch(recentQuery) },
+                    ) {
+                      Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                      ) {
+                        Icon(
+                          painter = painterResource(R.drawable.history),
+                          contentDescription = null,
+                          tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                          modifier = Modifier.size(15.dp),
+                        )
+                        Text(
+                          text = recentQuery,
+                          style = MaterialTheme.typography.labelLarge,
+                          color = MaterialTheme.colorScheme.onSurface,
+                          maxLines = 1,
+                          overflow = TextOverflow.Ellipsis,
+                        )
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          item(key = "browse_title", span = { GridItemSpan(maxLineSpan) }) {
+            Text(
+              text = "Browse all",
+              style = MaterialTheme.typography.titleSmall,
+              fontWeight = FontWeight.SemiBold,
+              color = MaterialTheme.colorScheme.onSurface,
+              modifier = Modifier.padding(top = 4.dp, bottom = 2.dp),
+            )
+          }
+
           items(items = APPLE_MUSIC_CATEGORIES, key = { it.title }) { category ->
             AppleMusicCategoryCard(
               category = category,
