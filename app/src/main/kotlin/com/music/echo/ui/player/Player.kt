@@ -3891,7 +3891,9 @@ fun PlayerTopPill(
 
   val pillContainerColor = Color.Transparent
   val pillBorderColor = contentColor.copy(alpha = 0.28f)
-  val selectedBgColor = Color.Transparent
+  // The selected tab used to be transparent, so "which view am I in" was carried by text colour
+  // alone. A faint fill inside the outline makes the current view obvious at a glance.
+  val selectedBgColor = contentColor.copy(alpha = 0.14f)
   val unselectedContentColor = contentColor.copy(alpha = 0.65f)
 
   Surface(
