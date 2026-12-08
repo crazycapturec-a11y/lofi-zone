@@ -41,16 +41,20 @@ jobs:
         yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
         $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;28.2.13676358" || true
 
-    - name: TEMP generate keystore
-      env:
-        GH_TOKEN: ${{ github.token }}
+    - name: Restore the stable signing keystore
       run: |
+        # Every release before 1.4.32 was signed with a keystore generated fresh on each
+        # runner, so no two builds shared a signing identity. Android refuses to install an
+        # APK over one signed with a different key, which is why an in-app update could
+        # download, open the installer, and then fail. The debug signing config reads
+        # app/persistent-debug.keystore, and that file is committed on purpose because a key
+        # that changes is a key that cannot update the app it installed.
+        #
+        # The android plugin's "debug" config still expects a keystore at
+        # $HOME/.android/debug.keystore, so keep that in place as well.
         mkdir -p "$HOME/.android"
-        keytool -genkeypair -keystore app/persistent-debug.keystore -storepass android -alias androiddebugkey -keypass android -dname "CN=Loopify,O=Loopify,C=US" -keyalg RSA -keysize 2048 -validity 10000
-        keytool -list -keystore app/persistent-debug.keystore -storepass android -v | grep -i "SHA256:" | head -1
-        export KEYSTORE_B64="$(base64 -w0 app/persistent-debug.keystore)"
-        python3 .github/scripts/publish_keystore.py "${{ github.repository }}" "${{ github.sha }}"
-        exit 1
+        cp app/persistent-debug.keystore "$HOME/.android/debug.keystore"
+        keytool -list -keystore app/persistent-debug.keystore -storepass android | grep -i "SHA256:" || true
 
     - name: Build universal debug APK
       run: |
