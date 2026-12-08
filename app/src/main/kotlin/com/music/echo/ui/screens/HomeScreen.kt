@@ -132,6 +132,7 @@ import echo.music.iad1tya.playback.queues.YouTubeQueue
 import echo.music.iad1tya.ui.component.AlbumGridItem
 import echo.music.iad1tya.ui.component.ArtistGridItem
 import echo.music.iad1tya.ui.component.ChipsRow
+import echo.music.iad1tya.ui.component.HomeGreetingHeader
 import echo.music.iad1tya.ui.component.HomeShortcutTile
 import echo.music.iad1tya.ui.component.LocalBottomSheetPageState
 import echo.music.iad1tya.ui.component.LocalMenuState
@@ -836,8 +837,19 @@ fun HomeScreen(
         modifier = Modifier.hapticScrollEdge(lazylistState),
         contentPadding = LocalPlayerAwareWindowInsets.current.asPaddingValues(),
       ) {
-        // No greeting header: Home opens on its filters, as YouTube Music does, with "Surprise me"
-        // as the first of them.
+        // Loopify opens on a greeting header, matching the design; the filter chips follow.
+        item(key = "home_greeting") {
+          HomeGreetingHeader(
+            accountName = accountName,
+            onSearchClick = {
+              navController.navigate(Screens.Search.route) {
+                launchSingleTop = true
+              }
+            },
+            onBellClick = { navController.navigate("stats") },
+          )
+        }
+
         item(key = "home_chips") {
           ChipsRow(
             chips =
