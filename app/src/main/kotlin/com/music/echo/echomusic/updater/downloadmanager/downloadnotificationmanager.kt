@@ -105,9 +105,9 @@ object DownloadNotificationManager {
               Notification.ProgressStyle.Segment(25)
                 .setColor(
                   if (i % 2 == 0) {
-                    "#4285F4".toColorInt()
+                    "#8B5CF6".toColorInt()
                   } else {
-                    "#8E24AA".toColorInt()
+                    "#C084FC".toColorInt()
                   },
                 ),
             )
@@ -143,9 +143,9 @@ object DownloadNotificationManager {
               Notification.ProgressStyle.Segment(25)
                 .setColor(
                   if (i % 2 == 0) {
-                    "#4285F4".toColorInt()
+                    "#8B5CF6".toColorInt()
                   } else {
-                    "#8E24AA".toColorInt()
+                    "#C084FC".toColorInt()
                   },
                 ),
             )
@@ -203,9 +203,9 @@ object DownloadNotificationManager {
               Notification.ProgressStyle.Segment(25)
                 .setColor(
                   if (i % 2 == 0) {
-                    "#4285F4".toColorInt()
+                    "#8B5CF6".toColorInt()
                   } else {
-                    "#8E24AA".toColorInt()
+                    "#C084FC".toColorInt()
                   },
                 ),
             )

@@ -27,7 +27,11 @@ import echo.music.iad1tya.constants.AppFont
 import echo.music.iad1tya.constants.SelectedFontKey
 import echo.music.iad1tya.utils.rememberPreference
 
-val DefaultThemeColor = Color(0xFFED5564)
+/**
+ * Loopify brand violet. Used as the dynamic-scheme seed, so the violet cascades into
+ * the whole Material 3 surface/primary palette instead of Echo's red.
+ */
+val DefaultThemeColor = Color(0xFF8B5CF6)
 
 @Composable
 fun echomusicTheme(
@@ -38,7 +42,10 @@ fun echomusicTheme(
   content: @Composable () -> Unit,
 ) {
   val context = LocalContext.current
-  val selectedFontValue by rememberPreference(SelectedFontKey, AppFont.SYSTEM.value)
+  val selectedFontValue by rememberPreference(
+    SelectedFontKey,
+    AppFont.PLUS_JAKARTA_SANS.value,
+  )
   val customFontPathValue by rememberPreference(echo.music.iad1tya.constants.CustomFontPathKey, "")
 
   val brandFont =
@@ -64,9 +71,9 @@ fun echomusicTheme(
       }
     }
 
-  val useSystemDynamicColor =
-    !isMonochrome &&
-      (themeColor == DefaultThemeColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+  // Loopify keeps its violet identity instead of inheriting the wallpaper palette.
+  // Set followSystemDynamicColor = true to restore Material You behaviour.
+  val useSystemDynamicColor = false
 
   val baseColorScheme =
     if (isMonochrome) {
