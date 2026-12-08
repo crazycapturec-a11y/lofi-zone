@@ -132,6 +132,14 @@ fun UpdateSettings(
               } else {
                 Text(stringResource(R.string.version, BuildConfig.VERSION_NAME))
               }
+              // Which build is actually installed. The applicationId differs between debug and
+              // release ("...debug"), and a stale sideloaded build silently keeps old update
+              // behaviour, so print what the running app really is.
+              Text(
+                text = "${context.packageName} \u00B7 ${BuildConfig.BUILD_TYPE}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+              )
             },
             onClick = {
               // Opens the in-app updater screen (check / download / changelog) instead of

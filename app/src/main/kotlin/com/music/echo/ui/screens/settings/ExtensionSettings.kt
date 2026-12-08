@@ -135,7 +135,7 @@ fun ExtensionSettingsScreen(
           ),
           Material3SettingsItem(
             title = { Text("High Quality (320kbps) Music") },
-            description = { Text("Visit 320kbps.echomusic.fun for setup guide") },
+            description = { Text("Add a 320kbps audio extension to enable it") },
             icon = painterResource(R.drawable.ic_hq),
             trailingContent = {
               Icon(
@@ -146,9 +146,9 @@ fun ExtensionSettingsScreen(
               )
             },
             onClick = {
-              try {
-                uriHandler.openUri("https://320kbps.echomusic.fun/")
-              } catch (_: Exception) {}
+              // Was a link to upstream's setup-guide website. Kept in-app: the extension list
+              // this screen is already showing is where a 320kbps source gets added.
+              extraSourceStatus = "Add a 320kbps extension below"
             },
           ),
         ),
