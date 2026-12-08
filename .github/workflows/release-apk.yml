@@ -44,7 +44,24 @@ jobs:
     - name: Build universal debug APK
       run: |
         chmod +x gradlew
-        ./gradlew --no-daemon :app:assembleUniversalFossDebug
+        set -o pipefail
+        # Write full output to a file so a failure can be surfaced as a step
+        # summary (the raw Actions log is not always retrievable).
+        ./gradlew --no-daemon --stacktrace :app:assembleUniversalFossDebug 2>&1 | tee /tmp/build.log
+
+    - name: Show build failure
+      if: failure()
+      run: |
+        {
+          echo "## Gradle failure"
+          echo '```'
+          grep -nE "FAILURE:|What went wrong|Caused by|error:|e: |Unresolved|Could not (resolve|determine|create|find)|Execution failed|NDK|licen[cs]e|SDK" /tmp/build.log 2>/dev/null | head -60
+          echo '```'
+          echo "### Last 80 lines"
+          echo '```'
+          tail -80 /tmp/build.log 2>/dev/null
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
 
     - name: Collect APK
       run: |
