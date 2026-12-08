@@ -66,6 +66,26 @@ would violate the license.
   release tagged with a higher version in that repo, the updater will 404** — it degrades
   gracefully, but it will not find updates.
 
+## UI rebuild status (Loopify design pass)
+
+Rebuilt against the Loopify mockups, one screen per commit:
+
+- **Home** — greeting header, "Discover Your Vibe" hero card, Recently Played rail, filter chips.
+- **Library** — page title and description, pill-shaped source switch, tinted shortcut pills
+  (Liked / Offline / My Top / Local / Taste Mix), the existing playlist grid.
+- **Search** — title and subtitle, recent-search chips, "Browse all" grid of browse categories.
+- **Settings** — profile header (avatar, account name) above the search field and category chips.
+- **Player** — the Song/Video/Music Flow pill now shows which view is active (filled, not just
+  coloured text).
+
+## Updates no longer open a browser
+
+Every update entry point (the "Update available" dialog, the update notification, and the
+Settings row) used to open upstream's `echomusic.fun` website. All three now download the APK
+in-app through `UpdateDownloadWorker` (shared via `UpdateDownloader`) and hand off to the Android
+installer, which still requires a single "Install" tap — a silent install is not possible on a
+non-rooted device.
+
 ## Still outstanding
 
 - **Package / applicationId are still `echo.music.iad1tya`.** See the JNI constraint above.
