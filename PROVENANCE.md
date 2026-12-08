@@ -78,6 +78,21 @@ Rebuilt against the Loopify mockups, one screen per commit:
 - **Player** — the Song/Video/Music Flow pill now shows which view is active (filled, not just
   coloured text).
 
+## Signing: one key, forever
+
+Releases up to 1.4.31 were signed with a debug keystore generated fresh on each CI run, so no
+two builds shared a signing identity and Android refused to install any of them over another.
+That is why in-app updates could download and then fail to install, leaving an old build in place.
+
+`app/persistent-debug.keystore` is now committed and used by both the debug and (for as long as no
+real release key exists) the release signing config. It is a shared test key with the standard
+`android` password — it signs builds that install on a device, and it is useless for Google Play.
+When you have a Play Store key, put it at `keystore.jks` (ignored) and set `STORE_PASSWORD`,
+`KEY_ALIAS` and `KEY_PASSWORD`; the release build picks it up automatically.
+
+Because the storage key changed at 1.4.32, that one build has to be installed by uninstalling the
+old version first. Every release after it updates in place.
+
 ## Updates no longer open a browser
 
 Every update entry point (the "Update available" dialog, the update notification, and the
