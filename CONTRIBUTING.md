@@ -1,6 +1,6 @@
-# Contributing to Lofi Music
+# Contributing to Loopify Music
 
-Thank you for your interest in contributing to Lofi Music! This document provides comprehensive guidelines and information for contributors.
+Thank you for your interest in contributing to Loopify Music! This document provides comprehensive guidelines and information for contributors.
 
 ## Table of Contents
 
@@ -107,7 +107,7 @@ If you want to test Firebase features:
 
 ## Handling Sensitive Information
 
-When contributing to Lofi Music, it's crucial to handle sensitive information properly:
+When contributing to Loopify Music, it's crucial to handle sensitive information properly:
 
 ### Files That Should Never Be Committed
 
@@ -319,7 +319,7 @@ lyrics/         Lyrics orchestration
 models/         Shared data models
 playback/       Media3/ExoPlayer service, download manager, queueing, audio
 quicksettings/  Android quick settings tile
-recognition/    Music recognition (Lofi Find) app-side logic
+recognition/    Music recognition (Loopify Find) app-side logic
 spotify/        Spotify API integration
 spotifyimport/  Import playlists/tracks from Spotify
 ui/
@@ -448,7 +448,7 @@ If you have questions about contributing:
 2. Create a new discussion
 3. Contact maintainers directly
 
-Thank you for contributing to Lofi Music!
+Thank you for contributing to Loopify Music!
 
 ---
 <div align="center">

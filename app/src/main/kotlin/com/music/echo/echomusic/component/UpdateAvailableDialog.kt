@@ -17,7 +17,6 @@ import echo.music.iad1tya.R
 import echo.music.iad1tya.echomusic.updater.ChangelogSection
 import echo.music.iad1tya.ui.utils.parseMarkdownToSections
 import echo.music.iad1tya.ui.utils.parseSimpleMarkdown
-import echo.music.iad1tya.ui.utils.safeOpenUri
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 
 /**
@@ -195,8 +194,13 @@ fun UpdateAvailableDialog(
           Spacer(modifier = Modifier.width(8.dp))
           Button(
             onClick = {
+              // Upstream sent this to its website. Loopify downloads the APK in-app and
+              // then hands off to the system installer, so no browser is involved.
+              echo.music.iad1tya.echomusic.updater.downloadmanager.UpdateDownloader.start(
+                context = context,
+                version = version,
+              )
               onDismiss()
-              context.safeOpenUri("https://echomusic.fun")
             },
             shape = actionShape,
           ) {
@@ -207,3 +211,4 @@ fun UpdateAvailableDialog(
     }
   }
 }
+

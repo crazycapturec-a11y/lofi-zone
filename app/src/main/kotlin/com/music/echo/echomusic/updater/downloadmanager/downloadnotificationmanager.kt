@@ -65,6 +65,38 @@ object DownloadNotificationManager {
     } else {
       showDownloadCompleteLegacy(version, filePath)
     }
+    // Bring the system installer up straight away: the download is finished, so the
+    // only thing left is the user tapping "Install". Android does not permit an app to
+    // install a package silently, so that one confirmation cannot be skipped.
+    launchInstaller(filePath)
+  }
+
+  /**
+   * Opens the package installer for an already-downloaded APK. No-op if the platform refuses
+   * (for example when the "install unknown apps" permission has not been granted yet); the
+   * notification stays as a fallback so the user can retry from there.
+   */
+  fun launchInstaller(filePath: String) {
+    try {
+      val file = java.io.File(filePath)
+      if (!file.exists()) return
+      val intent =
+        Intent(Intent.ACTION_VIEW).apply {
+          setDataAndType(
+            androidx.core.content.FileProvider.getUriForFile(
+              appContext,
+              "${appContext.packageName}.FileProvider",
+              file,
+            ),
+            "application/vnd.android.package-archive",
+          )
+          addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+      appContext.startActivity(intent)
+    } catch (e: Exception) {
+      // Missing permission or no installer activity: leave the notification in place.
+    }
   }
 
   fun showDownloadFailed(version: String, errorMessage: String) {
@@ -105,9 +137,9 @@ object DownloadNotificationManager {
               Notification.ProgressStyle.Segment(25)
                 .setColor(
                   if (i % 2 == 0) {
-                    "#4285F4".toColorInt()
+                    "#8B5CF6".toColorInt()
                   } else {
-                    "#8E24AA".toColorInt()
+                    "#C084FC".toColorInt()
                   },
                 ),
             )
@@ -143,9 +175,9 @@ object DownloadNotificationManager {
               Notification.ProgressStyle.Segment(25)
                 .setColor(
                   if (i % 2 == 0) {
-                    "#4285F4".toColorInt()
+                    "#8B5CF6".toColorInt()
                   } else {
-                    "#8E24AA".toColorInt()
+                    "#C084FC".toColorInt()
                   },
                 ),
             )
@@ -203,9 +235,9 @@ object DownloadNotificationManager {
               Notification.ProgressStyle.Segment(25)
                 .setColor(
                   if (i % 2 == 0) {
-                    "#4285F4".toColorInt()
+                    "#8B5CF6".toColorInt()
                   } else {
-                    "#8E24AA".toColorInt()
+                    "#C084FC".toColorInt()
                   },
                 ),
             )

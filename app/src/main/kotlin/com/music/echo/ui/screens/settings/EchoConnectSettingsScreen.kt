@@ -84,7 +84,7 @@ fun EchoConnectSettingsScreen(
 
   Column(modifier = Modifier.fillMaxSize()) {
     TopAppBar(
-      title = { Text("Lofi Connect") },
+      title = { Text("Loopify Connect") },
       navigationIcon = {
         IconButton(
           onClick = navController::navigateUp,
@@ -134,7 +134,7 @@ fun EchoConnectSettingsScreen(
           }
           Column(modifier = Modifier.weight(1f)) {
             Text(
-              text = "Lofi Connect",
+              text = "Loopify Connect",
               style = MaterialTheme.typography.titleMedium,
               fontWeight = FontWeight.SemiBold,
             )
@@ -322,7 +322,7 @@ fun EchoConnectSettingsScreen(
               Material3SettingsItem(
                 icon = painterResource(R.drawable.ic_echo_connect),
                 title = { Text("Searching Wi-Fi...") },
-                description = { Text("Open Lofi Music on your Desktop on the same Wi-Fi") },
+                description = { Text("Open Loopify Music on your Desktop on the same Wi-Fi") },
                 onClick = {},
               ),
             )

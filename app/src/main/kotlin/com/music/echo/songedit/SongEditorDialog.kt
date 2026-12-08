@@ -59,7 +59,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * Rich song metadata, cover art, and local lyrics editor adapted from Mochy's songedit flow,
- * styled to match Lofi Music's Material 3 dialogs.
+ * styled to match Loopify Music's Material 3 dialogs.
  */
 @Composable
 fun SongEditorDialog(

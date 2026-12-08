@@ -117,8 +117,8 @@ data class LanPeerState(
 
 /**
  * Zero-server-cost LAN sync manager using Android NsdManager (_echomusic._tcp.) and an embedded
- * lightweight HTTP/1.1 JSON server for playback handoff, Lofi Connect remote control, and podcast
- * progress synchronization with Lofi Music Desktop.
+ * lightweight HTTP/1.1 JSON server for playback handoff, Loopify Connect remote control, and podcast
+ * progress synchronization with Loopify Music Desktop.
  */
 class LanSyncManager private constructor(private val appContext: Context) {
 
@@ -934,7 +934,7 @@ class LanSyncManager private constructor(private val appContext: Context) {
                 peerMap[id]
                   ?: LanPeer(
                     id = id,
-                    name = obj.optString("deviceName").ifBlank { "Lofi Desktop" },
+                    name = obj.optString("deviceName").ifBlank { "Loopify Desktop" },
                     platform = obj.optString("platform", "desktop"),
                     host =
                       obj.optString("host").ifBlank {
@@ -1116,7 +1116,7 @@ class LanSyncManager private constructor(private val appContext: Context) {
       val safeIndex = index.coerceIn(0, mediaItems.lastIndex)
       conn.playQueue(
         ListQueue(
-          title = source?.takeIf { it.isNotBlank() } ?: "Lofi Connect",
+          title = source?.takeIf { it.isNotBlank() } ?: "Loopify Connect",
           items = mediaItems,
           startIndex = safeIndex,
           position = positionMs.coerceAtLeast(0L),

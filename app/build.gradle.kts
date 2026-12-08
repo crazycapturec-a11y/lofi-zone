@@ -19,16 +19,12 @@ plugins {
 
 // vivo OriginOS Atomic Island only shows apps whose package name is on a list hardcoded in
 // com.vivo.musicwidgetmix. Build with -PvivoIslandPackage=<listed package> (for example
-// com.spotify.music, tested on OriginOS 7 / India) to install Lofi under that package.
+// com.spotify.music, tested on OriginOS 7 / India) to install Loopify under that package.
 val vivoIslandPackage = project.findProperty("vivoIslandPackage")?.toString()?.takeIf { it.isNotBlank() }
 
-// google-services.json only matches the default package, so skip Firebase for vivo builds.
-val hasGoogleServicesConfig = file("google-services.json").exists() && vivoIslandPackage == null
-
-if (hasGoogleServicesConfig) {
-  apply(plugin = "com.google.gms.google-services")
-  apply(plugin = "com.google.firebase.crashlytics")
-}
+// Firebase (google-services + Crashlytics) is intentionally not wired up: the config that
+// shipped upstream pointed at someone else's Firebase project. Add your own
+// app/google-services.json and re-enable the plugins if you want analytics/crash reporting.
 
 android {
   namespace = "echo.music.iad1tya"
@@ -39,8 +35,8 @@ android {
     applicationId = vivoIslandPackage ?: "echo.music.iad1tya"
     minSdk = 26
     targetSdk = 36
-    versionCode = 172
-    versionName = "1.4.11"
+    versionCode = 184
+    versionName = "1.4.32"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     vectorDrawables.useSupportLibrary = true
@@ -150,7 +146,14 @@ android {
       keyAlias = "androiddebugkey"
       keyPassword = "android"
       storePassword = "android"
-      storeFile = file("${System.getProperty("user.home")}/.android/debug.keystore")
+      // Prefer the committed keystore. A debug keystore generated per machine (or per CI
+      // runner) cannot install over an APK signed with a different one, so using it as the
+      // release signer meant every release broke updates. Falls back to the local debug
+      // keystore for ordinary `./gradlew installDebug` work when the file is absent.
+      val stableKeystore = file("persistent-debug.keystore")
+      storeFile =
+        if (stableKeystore.exists()) stableKeystore
+        else file("${System.getProperty("user.home")}/.android/debug.keystore")
     }
   }
 

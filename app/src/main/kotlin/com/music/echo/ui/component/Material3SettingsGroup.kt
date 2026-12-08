@@ -48,12 +48,12 @@ fun Material3SettingsGroup(
           MaterialTheme.typography.labelLarge.copy(
             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
           ),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = MaterialTheme.colorScheme.primary,
         modifier =
           Modifier.padding(
-            bottom = if (compact) 4.dp else 8.dp,
-            top = if (compact) 4.dp else 8.dp,
-            start = 8.dp,
+            bottom = if (compact) 6.dp else 10.dp,
+            top = if (compact) 10.dp else 16.dp,
+            start = 12.dp,
           ),
       )
     }
@@ -62,11 +62,11 @@ fun Material3SettingsGroup(
       items.forEachIndexed { index, item ->
         val shape =
           when {
-            items.size == 1 -> RoundedCornerShape(24.dp)
+            items.size == 1 -> RoundedCornerShape(20.dp)
             index == 0 ->
               RoundedCornerShape(
-                topStart = 24.dp,
-                topEnd = 24.dp,
+                topStart = 20.dp,
+                topEnd = 20.dp,
                 bottomStart = 4.dp,
                 bottomEnd = 4.dp,
               )
@@ -74,8 +74,8 @@ fun Material3SettingsGroup(
               RoundedCornerShape(
                 topStart = 4.dp,
                 topEnd = 4.dp,
-                bottomStart = 24.dp,
-                bottomEnd = 24.dp,
+                bottomStart = 20.dp,
+                bottomEnd = 20.dp,
               )
             else -> RoundedCornerShape(4.dp)
           }
@@ -86,7 +86,7 @@ fun Material3SettingsGroup(
           colors =
             CardDefaults.cardColors(
               containerColor =
-                if (item.isHighlighted) MaterialTheme.colorScheme.surfaceVariant
+                if (item.isHighlighted) MaterialTheme.colorScheme.primaryContainer
                 else MaterialTheme.colorScheme.surfaceContainerHigh,
             ),
           elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),

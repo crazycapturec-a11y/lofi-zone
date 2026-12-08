@@ -3205,7 +3205,10 @@ fun BottomSheetPlayer(
 
               Box(
                 modifier =
-                  Modifier.size(100.dp).clip(RoundedCornerShape(playPauseRoundness)).clickable(
+                  Modifier.size(100.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary)
+                    .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                   ) {
@@ -3241,8 +3244,8 @@ fun BottomSheetPlayer(
                       },
                     ),
                   contentDescription = null,
-                  colorFilter = ColorFilter.tint(TextBackgroundColor),
-                  modifier = Modifier.align(Alignment.Center).size(72.dp),
+                  colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onPrimary),
+                  modifier = Modifier.align(Alignment.Center).size(56.dp),
                 )
               }
 
@@ -3888,7 +3891,9 @@ fun PlayerTopPill(
 
   val pillContainerColor = Color.Transparent
   val pillBorderColor = contentColor.copy(alpha = 0.28f)
-  val selectedBgColor = Color.Transparent
+  // The selected tab used to be transparent, so "which view am I in" was carried by text colour
+  // alone. A faint fill inside the outline makes the current view obvious at a glance.
+  val selectedBgColor = contentColor.copy(alpha = 0.14f)
   val unselectedContentColor = contentColor.copy(alpha = 0.65f)
 
   Surface(

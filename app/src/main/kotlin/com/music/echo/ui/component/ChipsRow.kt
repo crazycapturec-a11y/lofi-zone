@@ -81,7 +81,7 @@ fun <E> ChipsRow(
 
       val cornerRadius by
         animateDpAsState(
-          targetValue = 12.dp,
+          targetValue = 100.dp,
           animationSpec =
             spring(
               dampingRatio = Spring.DampingRatioMediumBouncy,
@@ -96,23 +96,14 @@ fun <E> ChipsRow(
         colors =
           FilterChipDefaults.filterChipColors(
             containerColor = containerColor,
-            selectedContainerColor = MaterialTheme.colorScheme.onSurface,
-            selectedLabelColor = MaterialTheme.colorScheme.surface,
-            selectedLeadingIconColor = MaterialTheme.colorScheme.surface,
+            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            selectedContainerColor = MaterialTheme.colorScheme.primary,
+            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+            selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary,
           ),
         onClick = { onValueUpdate(value) },
-        leadingIcon =
-          if (isSelected) {
-            {
-              Icon(
-                imageVector = Icons.Filled.Done,
-                contentDescription = null,
-                modifier = Modifier.size(FilterChipDefaults.IconSize),
-              )
-            }
-          } else {
-            null
-          },
+        // The design marks selection with the violet fill alone, so no tick icon.
+        leadingIcon = null,
         shape = RoundedCornerShape(cornerRadius),
         border = null,
         modifier =
@@ -198,7 +189,7 @@ fun <Int> ChoiceChipsRow(
           colors =
             FilterChipDefaults.filterChipColors(
               containerColor = containerColor,
-              selectedContainerColor = MaterialTheme.colorScheme.onSurface,
+              selectedContainerColor = MaterialTheme.colorScheme.primary,
               labelColor = MaterialTheme.colorScheme.onSurface,
               selectedLabelColor = MaterialTheme.colorScheme.surface,
             ),
@@ -237,7 +228,7 @@ fun <Int> ChoiceChipsRow(
 
         val cornerRadius by
           animateDpAsState(
-            targetValue = 12.dp,
+            targetValue = 100.dp,
             animationSpec =
               spring(
                 dampingRatio = Spring.DampingRatioMediumBouncy,

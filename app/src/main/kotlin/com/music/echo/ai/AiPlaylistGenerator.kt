@@ -58,7 +58,7 @@ object AiPlaylistGenerator {
 
             ACOUSTIC SELECTION GUIDANCE:
             Match acoustic properties (tempo, genre, instruments, energy, valence) to these meteorological conditions:
-            - Rainy/Gloomy/Thunderstorm: Lofi, acoustic indie, melancholic ambient, cozy jazz, warm piano, soft folk.
+            - Rainy/Gloomy/Thunderstorm: Loopify, acoustic indie, melancholic ambient, cozy jazz, warm piano, soft folk.
             - Sunny/Bright/Clear: Upbeat pop, vibrant indie, summer anthems, energetic dance, cheerful acoustic.
             - Foggy/Cold/Snowy: Soft ambient, chill synth, warm acoustic, atmospheric instrumental.
             - Nighttime: Late night synthwave, chill beats, smooth R&B, ambient lounge, nocturnal jazz.

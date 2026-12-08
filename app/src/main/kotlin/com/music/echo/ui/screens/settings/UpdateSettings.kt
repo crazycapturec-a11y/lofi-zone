@@ -85,7 +85,7 @@ fun UpdateSettings(
     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
       try {
         val url =
-          java.net.URL("https://api.github.com/repos/EchoMusicApp/Echo-Music/releases/latest")
+          java.net.URL("https://api.github.com/repos/crazycapturec-a11y/lofi-zone/releases/latest")
         val json = url.openStream().bufferedReader().use { it.readText() }
         val targetRelease = JSONObject(json)
         releaseNotes = targetRelease.getString("body")
@@ -132,9 +132,19 @@ fun UpdateSettings(
               } else {
                 Text(stringResource(R.string.version, BuildConfig.VERSION_NAME))
               }
+              // Which build is actually installed. The applicationId differs between debug and
+              // release ("...debug"), and a stale sideloaded build silently keeps old update
+              // behaviour, so print what the running app really is.
+              Text(
+                text = "${context.packageName} \u00B7 ${BuildConfig.BUILD_TYPE}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+              )
             },
             onClick = {
-              context.safeOpenUri("https://echomusic.fun")
+              // Opens the in-app updater screen (check / download / changelog) instead of
+              // sending the user to upstream's website.
+              navController.navigate("update")
             },
           ),
         ),
@@ -142,7 +152,7 @@ fun UpdateSettings(
 
     Text(
       text =
-        "To download updates, you will be redirected to our official site containing ads. This helps fund the app's development. Thank you for your support!",
+        "Updates download inside the app, then Android asks you to confirm the install. There are no ads and no browser redirect.",
       style = MaterialTheme.typography.bodySmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
       modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),

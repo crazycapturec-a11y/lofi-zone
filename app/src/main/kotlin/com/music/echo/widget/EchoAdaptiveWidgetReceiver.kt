@@ -2,7 +2,7 @@
 package echo.music.iad1tya.widget
 
 /**
- * AppWidgetProvider for Lofi Adaptive Player (2-in-1 widget: compact controls that expands to show
+ * AppWidgetProvider for Loopify Adaptive Player (2-in-1 widget: compact controls that expands to show
  * upcoming songs queue).
  */
 class EchoAdaptiveWidgetReceiver : MusicWidgetReceiver()

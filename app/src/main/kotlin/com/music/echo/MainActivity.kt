@@ -364,6 +364,7 @@ class MainActivity : ComponentActivity() {
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     setIntent(intent)
+    handleUpdateDownloadIntent(intent)
     if (::navController.isInitialized) {
       handleDeepLinkIntent(intent, navController)
       handleRecognitionIntent(intent, navController)
@@ -402,6 +403,8 @@ class MainActivity : ComponentActivity() {
     } catch (e: Exception) {
       timber.log.Timber.e(e, "Failed to pre-start MusicService for warmup")
     }
+
+    handleUpdateDownloadIntent(intent)
 
     window.decorView.layoutDirection = View.LAYOUT_DIRECTION_LTR
     WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -1194,7 +1197,7 @@ class MainActivity : ComponentActivity() {
 
         val currentTitle =
           when (navBackStackEntry?.destination?.route) {
-            Screens.Home.route -> "Lofi Music"
+            Screens.Home.route -> "Loopify Music"
             Screens.Search.route -> stringResource(R.string.search)
             Screens.Library.route -> stringResource(R.string.filter_library)
             Screens.ListenTogether.route -> stringResource(R.string.together)
@@ -1341,10 +1344,14 @@ class MainActivity : ComponentActivity() {
                     title = {
                       Text(
                         text = currentTitle,
+                        // 24sp Bold on a scrolling bar felt shouty and crowded the
+                        // action icons; 22sp SemiBold with tight tracking reads calmer
+                        // and still anchors the screen.
                         style =
                           MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 24.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 22.sp,
+                            letterSpacing = (-0.2).sp,
                           ),
                       )
                     },
@@ -1443,7 +1450,7 @@ class MainActivity : ComponentActivity() {
                     colors =
                       TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.surface,
-                        scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        scrolledContainerColor = MaterialTheme.colorScheme.surface,
                         titleContentColor = MaterialTheme.colorScheme.onSurface,
                         actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1905,7 +1912,7 @@ class MainActivity : ComponentActivity() {
                     androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
                 ) {
                   Text(
-                    "Enter the 6-digit Lofi Connect code shown on ${pairReq.peer.name} to bind devices and sync.",
+                    "Enter the 6-digit Loopify Connect code shown on ${pairReq.peer.name} to bind devices and sync.",
                   )
                   androidx.compose.material3.OutlinedTextField(
                     value = codeInput,
@@ -2282,6 +2289,30 @@ class MainActivity : ComponentActivity() {
       }
     }
   }
+
+  /**
+   * A tap on the update notification carries [UpdateNotificationHelper.EXTRA_START_UPDATE_DOWNLOAD].
+   * That tap is the
+   * consent, so the APK download starts here — in-app, via WorkManager — instead of opening a
+   * browser. The version travels in the intent so a stale notification cannot download a fresh
+   * release for a version that no longer exists.
+   */
+  private fun handleUpdateDownloadIntent(intent: Intent?) {
+    intent ?: return
+    if (!intent.getBooleanExtra(UpdateNotificationHelper.EXTRA_START_UPDATE_DOWNLOAD, false)) return
+    intent.removeExtra(UpdateNotificationHelper.EXTRA_START_UPDATE_DOWNLOAD)
+    val version = intent.getStringExtra(UpdateNotificationHelper.EXTRA_UPDATE_VERSION)
+    intent.removeExtra(UpdateNotificationHelper.EXTRA_UPDATE_VERSION)
+    if (version.isNullOrBlank()) return
+    runCatching {
+      echo.music.iad1tya.echomusic.updater.downloadmanager.UpdateDownloader.start(
+        context = applicationContext,
+        version = version,
+      )
+    }
+      .onFailure { timber.log.Timber.e(it, "Could not start the in-app update download") }
+  }
+
 }
 
 val LocalDatabase = staticCompositionLocalOf<MusicDatabase> { error("No database provided") }

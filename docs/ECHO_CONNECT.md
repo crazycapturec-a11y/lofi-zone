@@ -1,12 +1,12 @@
-# Lofi Connect — Cross-Device Continuity & Sync Guide
+# Loopify Connect — Cross-Device Continuity & Sync Guide
 
-**Lofi Connect** links **Lofi Music (Android)** and **Lofi Music Desktop** over your local Wi-Fi network with zero cloud servers or relay costs. Once paired, your phone and desktop act like a unified music ecosystem: hand off playback at the exact millisecond, remote-control either device from the other, automatically sign in your Google / YouTube Music account, and keep your local playlists, Spotify playlists, and podcast progress in sync.
+**Loopify Connect** links **Loopify Music (Android)** and **Loopify Music Desktop** over your local Wi-Fi network with zero cloud servers or relay costs. Once paired, your phone and desktop act like a unified music ecosystem: hand off playback at the exact millisecond, remote-control either device from the other, automatically sign in your Google / YouTube Music account, and keep your local playlists, Spotify playlists, and podcast progress in sync.
 
 ---
 
 ## Requirements
 
-- **Lofi Music (Android)** and **Lofi Music Desktop** installed on devices connected to the **same Wi-Fi network** (or connected via USB with ADB port forwarding `45870`/`45871` if your Wi-Fi router enforces AP/client isolation).
+- **Loopify Music (Android)** and **Loopify Music Desktop** installed on devices connected to the **same Wi-Fi network** (or connected via USB with ADB port forwarding `45870`/`45871` if your Wi-Fi router enforces AP/client isolation).
 - **Local Network / Multicast Discovery** enabled (mDNS service `_echomusic._tcp.`).
 
 ---
@@ -16,26 +16,26 @@
 Devices must be **paired (bound)** before playback handoff, remote control, or data sync can occur. Pairing works in **both directions**:
 
 ### Option A: Pair from Android
-1. Open **Lofi Music** on Android and go to **Settings → Lofi Connect** (located directly below **Account**).
+1. Open **Loopify Music** on Android and go to **Settings → Loopify Connect** (located directly below **Account**).
 2. Under **Available Devices**, tap your Desktop (e.g. `Aditya`).
 3. Android displays a **6-digit pairing code** that automatically refreshes every **60 seconds**.
-4. A pairing popup appears immediately on **Lofi Music Desktop** — enter the 6-digit code and click **Pair**.
+4. A pairing popup appears immediately on **Loopify Music Desktop** — enter the 6-digit code and click **Pair**.
 5. Both devices are now persistently bound and immediately run an initial full sync.
 
 ### Option B: Pair from Desktop
-1. Open **Lofi Music Desktop** and go to **Settings → Lofi Connect** (or click an unpaired phone in the playerbar/Now Playing device picker).
+1. Open **Loopify Music Desktop** and go to **Settings → Loopify Connect** (or click an unpaired phone in the playerbar/Now Playing device picker).
 2. Click **Pair** next to your Android device.
 3. Desktop displays a **6-digit pairing code** (auto-refreshing every **60 seconds**).
-4. A pairing dialog pops up immediately in **Lofi Music (Android)** — enter the 6-digit code and tap **Pair**.
+4. A pairing dialog pops up immediately in **Loopify Music (Android)** — enter the 6-digit code and tap **Pair**.
 5. Both devices bind and run the initial full sync.
 
-> **Unpairing**: You can unpair at any time from **Settings → Lofi Connect → Unpair** on either device.
+> **Unpairing**: You can unpair at any time from **Settings → Loopify Connect → Unpair** on either device.
 
 ---
 
 ## 2. What Syncs Automatically (Every 5 Minutes & On-Demand)
 
-Once paired, **Lofi Connect** syncs automatically every **5 minutes** in the background, or immediately when you tap **Force Sync**:
+Once paired, **Loopify Connect** syncs automatically every **5 minutes** in the background, or immediately when you tap **Force Sync**:
 
 | Data Type | Direction | Details |
 | --- | --- | --- |
@@ -45,17 +45,17 @@ Once paired, **Lofi Connect** syncs automatically every **5 minutes** in the bac
 | **Podcast Episode Progress** | Bidirectional (Android ↔ Desktop) | Merges episode playback positions (`PositionMs`), completion state, and metadata, keeping whichever device is further along or more recently updated. |
 
 ### Viewing Sync Details & History
-- On **Android**: Open **Settings → Lofi Connect** to view the **Sync Details** card (**Last Sync** timestamp, Google Account status, Local Playlists count, Spotify Playlists count, Podcast Episodes count) and **Recent Activity** log.
-- On **Desktop**: Open **Settings → Lofi Connect** to view **Sync Activity** with timestamps and per-sync summaries, plus the **Force Sync** button.
+- On **Android**: Open **Settings → Loopify Connect** to view the **Sync Details** card (**Last Sync** timestamp, Google Account status, Local Playlists count, Spotify Playlists count, Podcast Episodes count) and **Recent Activity** log.
+- On **Desktop**: Open **Settings → Loopify Connect** to view **Sync Activity** with timestamps and per-sync summaries, plus the **Force Sync** button.
 
 ---
 
 ## 3. Seamless Playback Handoff & Remote Control
 
-Lofi Connect uses a **single active playback device** model (just like Spotify Connect):
+Loopify Connect uses a **single active playback device** model (just like Spotify Connect):
 
 - **Switch Output from Android Music Page**: Tap the audio output button on the player or mini-player to open the output sheet, then choose **Play on `<Desktop>`**, **Move to Phone**, or **This Phone**.
-- **Switch Output from Desktop**: Click the **Lofi Connect** icon in the bottom playerbar or the device pill in **Now Playing** to switch between **This Mac** (local output) and your paired phone.
+- **Switch Output from Desktop**: Click the **Loopify Connect** icon in the bottom playerbar or the device pill in **Now Playing** to switch between **This Mac** (local output) and your paired phone.
 - **Full Remote Control**:
   - While Desktop is playing, your Android **Full Player**, **MiniPlayer**, and **FloatingMiniPlayer** mirror Desktop's current track, artwork, duration, and live progress.
   - The codec badge on Android's Music page alternates every **3 seconds** between the audio codec (if enabled) and `PLAYING ON <DEVICE>`.
@@ -72,4 +72,4 @@ Lofi Connect uses a **single active playback device** model (just like Spotify C
   adb forward tcp:45870 tcp:45870
   adb reverse tcp:45871 tcp:45871
   ```
-- **Sync didn't include Spotify playlists**: Ensure Spotify is connected on Android (**Settings → Account → Spotify** or **Spotify Import**), then tap **Force Sync** in **Settings → Lofi Connect**.
+- **Sync didn't include Spotify playlists**: Ensure Spotify is connected on Android (**Settings → Account → Spotify** or **Spotify Import**), then tap **Force Sync** in **Settings → Loopify Connect**.

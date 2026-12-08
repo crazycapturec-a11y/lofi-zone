@@ -1,3 +1,6 @@
 /build
 *.keystore
 src/main/cpp/vibrafp/third_party/fftw-android/
+
+# Deliberately committed: the stable signing identity that lets in-app updates install.
+!persistent-debug.keystore

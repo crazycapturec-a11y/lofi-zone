@@ -345,7 +345,7 @@ fun UpdateScreen(navController: NavHostController) {
                     } else {
                       val urlToDownload =
                         currentStatus.apkUrl
-                          ?: "https://github.com/EchoMusicApp/Echo-Music/releases/download/${currentStatus.version}/echomusic.apk"
+                          ?: "https://github.com/crazycapturec-a11y/lofi-zone/releases/download/${currentStatus.version}/loopify.apk"
 
                       val constraints =
                         Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
@@ -632,8 +632,18 @@ private fun formatGitHubDate(githubDate: String): String =
   }
 
 fun isNewerVersion(latestVersion: String, currentVersion: String): Boolean {
-  val latestVersionClean = latestVersion.removePrefix("b").removePrefix("v")
-  val currentVersionClean = currentVersion.removePrefix("b").removePrefix("v")
+  // Strip any suffix after '-' (e.g. "1.4.14-loopify"). Without this, the last
+  // dotted segment ("14-loopify") fails toIntOrNull() and becomes 0, so a newer
+  // tagged release looks older than the installed version and the update is
+  // never offered.
+  fun normalise(raw: String): String {
+    val noPrefix = raw.trim().removePrefix("b").removePrefix("v")
+    val dash = noPrefix.indexOf('-')
+    return if (dash >= 0) noPrefix.substring(0, dash) else noPrefix
+  }
+
+  val latestVersionClean = normalise(latestVersion)
+  val currentVersionClean = normalise(currentVersion)
 
   val latestParts = latestVersionClean.split(".").map { it.toIntOrNull() ?: 0 }
   val currentParts = currentVersionClean.split(".").map { it.toIntOrNull() ?: 0 }
@@ -674,18 +684,45 @@ suspend fun checkForUpdate(
 ) {
   withContext(Dispatchers.IO) {
     try {
-      val url = URL("https://api.github.com/repos/EchoMusicApp/Echo-Music/releases/latest")
-      val json = url.openStream().bufferedReader().use { it.readText() }
-      val targetRelease = JSONObject(json)
-
       val currentVersion = BuildConfig.VERSION_NAME
-      val targetTagName = targetRelease.getString("tag_name")
-      val currentClean = currentVersion.removePrefix("b").removePrefix("v").trim()
-      val targetClean = targetTagName.removePrefix("b").removePrefix("v").trim()
-      val shouldShow = currentClean != targetClean
+
+      // Use the releases LIST, not /releases/latest. GitHub's "latest" endpoint ignores
+      // pre-releases and returns 404 when every release is one, which is normal for a
+      // beta channel. The list endpoint always returns something.
+      val listUrl =
+        URL("https://api.github.com/repos/crazycapturec-a11y/lofi-zone/releases?per_page=20")
+      val releasesJson = listUrl.openStream().bufferedReader().use { it.readText() }
+      val releases = JSONArray(releasesJson)
+
+      var targetRelease: JSONObject? = null
+      var targetTagName: String? = null
+      for (i in 0 until releases.length()) {
+        val candidate = releases.getJSONObject(i)
+        if (candidate.optBoolean("draft", false)) continue
+        val tag = candidate.optString("tag_name")
+        if (tag.isNullOrBlank()) continue
+        // Pick the highest version, not merely the first, so the order GitHub happens to
+        // return releases in does not matter.
+        if (targetTagName == null || isNewerVersion(tag, targetTagName)) {
+          targetRelease = candidate
+          targetTagName = tag
+        }
+      }
+
+      if (targetRelease == null || targetTagName == null) {
+        onSuccess(currentVersion, false, emptyList(), "", "", null, null, null)
+        return@withContext
+      }
+
+      // Only offer an update when the remote version is genuinely newer. The old code
+      // offered one whenever the strings differed at all, so the app could "update" to
+      // the same or an older build.
+      val latestTag: String = targetTagName
+      val latestRelease: JSONObject = targetRelease
+      val shouldShow = isNewerVersion(latestTag, currentVersion)
 
       if (shouldShow) {
-        val tagWithPrefix = targetRelease.getString("tag_name")
+        val tagWithPrefix = latestTag
         val displayTag = tagWithPrefix
 
         val changelogList = mutableListOf<ChangelogSection>()
@@ -694,7 +731,7 @@ suspend fun checkForUpdate(
         try {
           val changelogUrl =
             URL(
-              "https://github.com/EchoMusicApp/Echo-Music/releases/download/$tagWithPrefix/changelog.json",
+              "https://github.com/crazycapturec-a11y/lofi-zone/releases/download/$tagWithPrefix/changelog.json",
             )
           val changelogJson = changelogUrl.openStream().bufferedReader().use { it.readText() }
           val changelogData = JSONObject(changelogJson)
@@ -715,7 +752,7 @@ suspend fun checkForUpdate(
           }
         } catch (e: Exception) {
           var body =
-            targetRelease.optString("body", context.getString(R.string.no_changelog_available))
+            latestRelease.optString("body", context.getString(R.string.no_changelog_available))
 
           val imageRegex = Regex("!\\[(.*?)\\]\\((.*?)\\)")
           val match = imageRegex.find(body)
@@ -728,9 +765,9 @@ suspend fun checkForUpdate(
           changelogList.addAll(parsedSections)
         }
 
-        val publishedAt = targetRelease.getString("published_at")
+        val publishedAt = latestRelease.getString("published_at")
         val formattedReleaseDate = formatGitHubDate(publishedAt)
-        val assets = targetRelease.getJSONArray("assets")
+        val assets = latestRelease.getJSONArray("assets")
 
         var apkSizeInMB = ""
         var apkDownloadUrl = ""
@@ -814,7 +851,7 @@ suspend fun fetchChangelogForVersion(currentVersion: String): WhatsNewInfo? =
     try {
       val cleanCurrent = currentVersion.removePrefix("b").removePrefix("v").trim()
       val releasesJson =
-        openTimedStream("https://api.github.com/repos/EchoMusicApp/Echo-Music/releases")
+        openTimedStream("https://api.github.com/repos/crazycapturec-a11y/lofi-zone/releases")
           .bufferedReader()
           .use { it.readText() }
       val releases = JSONArray(releasesJson)
@@ -836,7 +873,7 @@ suspend fun fetchChangelogForVersion(currentVersion: String): WhatsNewInfo? =
       try {
         val changelogJson =
           openTimedStream(
-              "https://github.com/EchoMusicApp/Echo-Music/releases/download/$tag/changelog.json",
+              "https://github.com/crazycapturec-a11y/lofi-zone/releases/download/$tag/changelog.json",
             )
             .bufferedReader()
             .use { it.readText() }

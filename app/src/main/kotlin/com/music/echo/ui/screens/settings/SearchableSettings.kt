@@ -1984,13 +1984,13 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
     ),
 
     // About Screen - Social & Support Links
-    SearchableSetting("Website", "Visit the Lofi Music website", "About", "settings/about"),
-    SearchableSetting("Instagram", "Follow Lofi Music on Instagram", "About", "settings/about"),
-    SearchableSetting("X (Twitter)", "Follow Lofi Music on X", "About", "settings/about"),
+    SearchableSetting("Website", "Visit the Loopify Music website", "About", "settings/about"),
+    SearchableSetting("Instagram", "Follow Loopify Music on Instagram", "About", "settings/about"),
+    SearchableSetting("X (Twitter)", "Follow Loopify Music on X", "About", "settings/about"),
     SearchableSetting("Buy Me a Coffee", "Support the developer", "About", "settings/about"),
     SearchableSetting("Patreon", "Support the developer on Patreon", "About", "settings/about"),
     SearchableSetting("UPI", "Support the developer via UPI", "About", "settings/about"),
-    SearchableSetting("Discord", "Join the Lofi Music community", "About", "settings/about"),
+    SearchableSetting("Discord", "Join the Loopify Music community", "About", "settings/about"),
   ) +
     listOf(
         SearchableSetting(
@@ -2211,7 +2211,7 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
         ),
         SearchableSetting(
           "High Quality (320kbps) Music",
-          "Visit 320kbps.echomusic.fun for setup guide",
+          "Add a 320kbps audio extension to enable it",
           "Extensions",
           "settings/extensions",
         ),
@@ -2472,7 +2472,7 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
           "settings/appearance/app_icon",
         ),
         SearchableSetting(
-          "Lofi Cat Icon",
+          "Loopify Cat Icon",
           "Playful cat launcher icon by Alarp_Svc",
           "Appearance",
           "settings/appearance/app_icon",
@@ -2657,7 +2657,7 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
           "settings/listening_summary",
         ),
         SearchableSetting(
-          "Lofi Wrapped",
+          "Loopify Wrapped",
           "View your personalized music journey and listening story",
           "Listening Summary",
           "wrapped",

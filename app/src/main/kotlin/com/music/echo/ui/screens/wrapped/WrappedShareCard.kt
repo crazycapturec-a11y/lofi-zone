@@ -172,7 +172,7 @@ internal fun WrappedShareCard(
       }
       Spacer(Modifier.height(dims.d(12)))
       Text(
-        "LOFI MUSIC  ·  ${data.yearLabel.uppercase()} WRAPPED",
+        "LOOPIFY MUSIC  ·  ${data.yearLabel.uppercase()} WRAPPED",
         style = labelStyle(dims.s(7f), 700),
         color = theme.composeSecondary.copy(alpha = 0.8f),
         modifier = Modifier.fillMaxWidth(),
@@ -240,7 +240,7 @@ private fun CardHeader(data: WrappedData, theme: WrappedPosterTheme, dims: CardD
     )
     Spacer(Modifier.width(dims.d(6)))
     Text(
-      "Lofi Music",
+      "Loopify Music",
       style = displayStyle(dims.s(15f), 700, -0.02f),
       color = theme.composeHeadline,
     )
@@ -694,7 +694,7 @@ private fun SlideHighlightLayout(
         )
       WrappedSlideKind.TIME_MACHINE ->
         QuadPoster(
-          "LOFI TIME MACHINE",
+          "LOOPIFY TIME MACHINE",
           "Since ${data.timeMachine.memberSinceLabel}",
           data.timeMachine.growthLabel,
           data.timeMachine.years.takeLast(4).map {
@@ -734,7 +734,7 @@ private fun SlideHighlightLayout(
         QuadPoster(
           "THANK YOU",
           data.thankYouNote.topArtistName,
-          "and Lofi creators",
+          "and Loopify creators",
           listOf(
             data.thankYouNote.artistMessage,
             data.thankYouNote.topPodcastShowName?.let { "Host shoutout: $it" }
@@ -767,7 +767,7 @@ private fun SlideHighlightLayout(
       }
       WrappedSlideKind.SUMMARY_POSTER ->
         QuadPoster(
-          "LOFI WRAPPED ${data.yearLabel}",
+          "LOOPIFY WRAPPED ${data.yearLabel}",
           data.topSong?.title ?: "-",
           data.topArtist?.title ?: "-",
           listOf(

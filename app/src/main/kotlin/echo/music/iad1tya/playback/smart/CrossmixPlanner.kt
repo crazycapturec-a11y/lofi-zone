@@ -21,7 +21,7 @@ enum class CrossmixStyle(
   AUTO("Auto (Smart)", "Adapts to track energy & tempo", StyleUse.Everyday),
   SMOOTH_BLEND("Smooth Blend", "Equal-power vocal-safe crossfade", StyleUse.Everyday),
   BASS_SWAP("Bass Swap", "Swaps low-end cleanly on the drop", StyleUse.Everyday),
-  ECHO_FADE("Lofi Fade", "Soft delay tail on the outgoing track", StyleUse.Fall),
+  ECHO_FADE("Loopify Fade", "Soft delay tail on the outgoing track", StyleUse.Fall),
   FILTER_SWEEP("Filter Sweep", "High-pass sweep into incoming beat", StyleUse.Lift),
   ENERGY_LIFT("Energy Lift", "Builds tension into high-energy tracks", StyleUse.Lift),
   CHILL_DROP("Chill Drop", "Gentle roll-off for calmer tracks", StyleUse.Fall),

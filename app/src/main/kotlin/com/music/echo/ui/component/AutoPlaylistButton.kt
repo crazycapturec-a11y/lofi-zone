@@ -1,6 +1,5 @@
 package echo.music.iad1tya.ui.component
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,16 +31,17 @@ fun AutoPlaylistButton(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  // Tinted rather than outlined: the page already has pill-shaped tabs above, and a second row
+  // of outlined pills underneath made the header look like a stack of filters.
   Surface(
     shape = CircleShape,
-    color = MaterialTheme.colorScheme.surfaceContainer,
-    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+    color = MaterialTheme.colorScheme.surfaceContainerHigh,
     modifier =
-      modifier.defaultMinSize(minHeight = 48.dp).clip(CircleShape).clickable(onClick = onClick),
+      modifier.defaultMinSize(minHeight = 44.dp).clip(CircleShape).clickable(onClick = onClick),
   ) {
     Row(
       verticalAlignment = Alignment.CenterVertically,
-      modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 8.dp),
+      modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 6.dp),
     ) {
       Icon(
         painter = painterResource(id = icon),

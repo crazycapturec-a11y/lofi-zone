@@ -709,7 +709,7 @@ internal fun ReceiptOrderBanner(
     verticalAlignment = Alignment.CenterVertically,
   ) {
     Text(
-      "LOFI RECEIPT #$orderNumber",
+      "LOOPIFY RECEIPT #$orderNumber",
       fontFamily = FontFamily.Monospace,
       fontWeight = FontWeight.Bold,
       fontSize = 11.sp,

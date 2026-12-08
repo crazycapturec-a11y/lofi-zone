@@ -90,7 +90,7 @@ data class WrappedPalette(
 
 internal val SlidePalettes =
   listOf(
-    // 0: Intro Track (Lofi Music Indigo + Cyan signature)
+    // 0: Intro Track (Loopify Music Indigo + Cyan signature)
     WrappedPalette(
       Color(0xFF0E0727),
       Color(0xFF6D28D9),

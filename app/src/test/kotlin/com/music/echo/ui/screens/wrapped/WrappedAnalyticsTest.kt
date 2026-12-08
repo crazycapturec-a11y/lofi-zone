@@ -231,7 +231,7 @@ class WrappedAnalyticsTest {
 
   @Test
   fun resolveGenresFiltersNoiseAndPicksTopMatchingSampleTrack() {
-    val s1 = fakeSong("s1", "Midnight Lofi Study Beats", "Chillwave Artist")
+    val s1 = fakeSong("s1", "Midnight Loopify Study Beats", "Chillwave Artist")
     val s2 = fakeSong("s2", "Electric Neon Horizon", "Synth Artist")
     val (total, top5) =
       WrappedAnalytics.resolveGenres(
@@ -248,7 +248,7 @@ class WrappedAnalyticsTest {
   @Test
   fun resolveGenresWeightsSongOncePerCanonicalGenreAndLeavesUnmatchedProfileSampleNull() {
     val rockSong = fakeSong("rock1", "Guitar Stadium Riff", "Rock Act")
-    val lofiSong = fakeSong("lofi1", "Late Night Lofi Beats", "Lo-Fi Maker")
+    val lofiSong = fakeSong("lofi1", "Late Night Loopify Beats", "Lo-Fi Maker")
     val (_, top5) =
       WrappedAnalytics.resolveGenres(
         songsWithTime = listOf(rockSong to 600_000L, lofiSong to 600_000L),
@@ -366,7 +366,7 @@ class WrappedAnalyticsTest {
               finished = false,
               updatedAt = podMillis,
               title = "Pilot Episode",
-              show = "Tech Lofi Show",
+              show = "Tech Loopify Show",
               showBrowseId = "MPSP1",
               thumbnailUrl = null,
             ),
@@ -385,7 +385,7 @@ class WrappedAnalyticsTest {
         .secondaryLabel
         .contains("playlist-track"),
     )
-    assertEquals("Tech Lofi Show", receipts.itemsFor(ReceiptCategory.PODCASTS).first().primaryLabel)
+    assertEquals("Tech Loopify Show", receipts.itemsFor(ReceiptCategory.PODCASTS).first().primaryLabel)
     assertEquals(20L, receipts.itemsFor(ReceiptCategory.PODCASTS).first().minutesListened)
     assertTrue(
       receipts.itemsFor(ReceiptCategory.PODCASTS).first().quantityLabel.contains("progress"),
