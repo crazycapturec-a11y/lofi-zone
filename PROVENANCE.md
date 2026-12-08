@@ -14,7 +14,8 @@ client for Android, imported into `lofi-zone` and rebranded.
 ## How it was imported
 
 The upstream tree was copied in as a full snapshot (2,207 tracked files, ~106 MB, including
-`Screenshots/` and the two ONNX models under `app/src/main/assets/`). Upstream git history was
+the two ONNX models under `app/src/main/assets/`; the upstream `Screenshots/` folder, ~8.7 MB,
+was removed afterwards). Upstream git history was
 **not** carried over — this snapshot is a single commit on the `arena/7670905e-lofi-zone`
 branch. The upstream commit SHA above is the reference point if you later want to diff against
 or merge from upstream.
