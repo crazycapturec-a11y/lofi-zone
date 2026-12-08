@@ -101,13 +101,13 @@ jobs:
         tag_name: ${{ github.event.inputs.tag || github.ref_name }}
         name: "Loopify ${{ github.event.inputs.tag || github.ref_name }}"
         draft: false
-        prerelease: true
+        prerelease: false
         body: |
           Automated build of Loopify for sideloading and testing.
 
           **This is a debug-signed APK.** It installs and runs on a device, but it
           cannot be uploaded to Google Play, which requires a release keystore.
-          Marked as a prerelease because it is a test build.
+          Installs directly on a device.
 
           - Source commit: `${{ github.sha }}`
           - Variant: `universalFoss` (all ABIs, no proprietary Google services)
