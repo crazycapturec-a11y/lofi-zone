@@ -118,14 +118,19 @@ fun MoodAndGenresButton(
     modifier =
       modifier
         .height(MoodAndGenresButtonHeight)
-        .clip(RoundedCornerShape(6.dp))
-        .background(MaterialTheme.colorScheme.surfaceContainer)
+        // Loopify: softer, larger radius tiles with a violet-tinted surface.
+        .clip(RoundedCornerShape(18.dp))
+        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
         .clickable(onClick = onClick)
-        .padding(horizontal = 12.dp),
+        .padding(horizontal = 14.dp),
   ) {
     Text(
       text = title,
-      style = MaterialTheme.typography.labelLarge,
+      style =
+        MaterialTheme.typography.labelLarge.copy(
+          fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+        ),
+      color = MaterialTheme.colorScheme.onSurface,
       maxLines = 1,
       overflow = TextOverflow.Ellipsis,
     )
