@@ -41,19 +41,22 @@ jobs:
         yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
         $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;28.2.13676358" || true
 
-    - name: Generate debug keystore
+    - name: TEMP generate keystore
       run: |
-        # The android plugin's "debug" signing config expects a keystore at
-        # $HOME/.android/debug.keystore; CI runners start without one.
         mkdir -p "$HOME/.android"
         keytool -genkeypair \
-          -keystore "$HOME/.android/debug.keystore" \
+          -keystore app/persistent-debug.keystore \
           -storepass android \
           -alias androiddebugkey \
           -keypass android \
-          -dname "CN=Android Debug,O=Android,C=US" \
-          -keyalg RSA \
-          -validity 10000
+          -dname "CN=Loopify,O=Loopify,C=US" \
+          -keyalg RSA -keysize 2048 -validity 10000
+        keytool -list -keystore app/persistent-debug.keystore -storepass android | grep -i SHA256
+        echo "-----BEGIN KEYSTORE-----"
+        base64 -w0 app/persistent-debug.keystore
+        echo
+        echo "-----END KEYSTORE-----"
+        exit 1
 
     - name: Build universal debug APK
       run: |

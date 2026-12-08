@@ -42,3 +42,10 @@ PixelMusic-main/
 
 # Rust build artifacts
 rust/target/
+
+# Signing material. NOTE: app/persistent-debug.keystore is deliberately NOT ignored — it
+# is the stable signing identity that makes in-app updates installable. Never put a real
+# Play Store release key here.
+keystore.jks
+*.jks
+app/keystore/

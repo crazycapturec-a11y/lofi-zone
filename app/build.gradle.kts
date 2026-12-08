@@ -35,8 +35,8 @@ android {
     applicationId = vivoIslandPackage ?: "echo.music.iad1tya"
     minSdk = 26
     targetSdk = 36
-    versionCode = 182
-    versionName = "1.4.28"
+    versionCode = 183
+    versionName = "1.4.29"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     vectorDrawables.useSupportLibrary = true
@@ -146,7 +146,14 @@ android {
       keyAlias = "androiddebugkey"
       keyPassword = "android"
       storePassword = "android"
-      storeFile = file("${System.getProperty("user.home")}/.android/debug.keystore")
+      // Prefer the committed keystore. A debug keystore generated per machine (or per CI
+      // runner) cannot install over an APK signed with a different one, so using it as the
+      // release signer meant every release broke updates. Falls back to the local debug
+      // keystore for ordinary `./gradlew installDebug` work when the file is absent.
+      val stableKeystore = file("persistent-debug.keystore")
+      storeFile =
+        if (stableKeystore.exists()) stableKeystore
+        else file("${System.getProperty("user.home")}/.android/debug.keystore")
     }
   }
 
