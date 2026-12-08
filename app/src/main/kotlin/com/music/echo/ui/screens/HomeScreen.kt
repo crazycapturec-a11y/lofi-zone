@@ -132,7 +132,9 @@ import echo.music.iad1tya.playback.queues.YouTubeQueue
 import echo.music.iad1tya.ui.component.AlbumGridItem
 import echo.music.iad1tya.ui.component.ArtistGridItem
 import echo.music.iad1tya.ui.component.ChipsRow
+import echo.music.iad1tya.ui.component.DiscoverVibeCard
 import echo.music.iad1tya.ui.component.HomeGreetingHeader
+import echo.music.iad1tya.ui.component.RecentlyPlayedTile
 import echo.music.iad1tya.ui.component.HomeShortcutTile
 import echo.music.iad1tya.ui.component.LocalBottomSheetPageState
 import echo.music.iad1tya.ui.component.LocalMenuState
@@ -457,6 +459,11 @@ fun HomeScreen(
   val explorePage by viewModel.explorePage.collectAsState()
   val dailyDiscover by viewModel.dailyDiscover.collectAsState()
   val communityPlaylists by viewModel.communityPlaylists.collectAsState()
+  // Recently Played rail: the raw history, newest first, without the hero filtering that
+  // `heroSongs` applies (that one hides dislikes, blocked artists and video songs).
+  val recentlyPlayedSongs by
+    remember { database.recentlyPlayedSongs(limit = 20) }
+      .collectAsState(initial = emptyList())
 
   val allLocalItems by viewModel.allLocalItems.collectAsState()
   val allYtItems by viewModel.allYtItems.collectAsState()
@@ -620,6 +627,14 @@ fun HomeScreen(
       is PlaylistItem -> navController.navigateToPlaylistItem(item)
     }
   }
+
+  val recentVibeTiles =
+    remember(recentlyPlayedSongs) {
+      recentlyPlayedSongs
+        .filter { it.song.thumbnailUrl != null }
+        .distinctBy { it.id }
+        .take(10)
+    }
 
   val showYtItemMenu: (YTItem) -> Unit = { item ->
     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -848,6 +863,67 @@ fun HomeScreen(
             },
             onBellClick = { navController.navigate("stats") },
           )
+        }
+
+        // "Discover Your Vibe" and "Recently Played", in that order, as in the design. Both react
+        // to state the screen already collects, so neither adds a query of its own.
+        if (selectedChip == null && !isPodcastPage) {
+          val vibeSong = heroSongs.firstOrNull()
+          if (vibeSong != null) {
+            item(key = "home_vibe_card") {
+              // heroSongs is already List<SongItem>, so the type is known here.
+              val vibeSubtitle =
+                (vibeSong.artists.joinToString(", ") { it.name }.ifBlank { null }
+                    ?: vibeSong.album?.name)
+                  ?.let { "$it \u00B7 Picked for you" } ?: "Picked for you"
+              Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                DiscoverVibeCard(
+                  title = vibeSong.title,
+                  subtitle = vibeSubtitle,
+                  artworkUrl = vibeSong.thumbnail,
+                  onPlayClick = { openYtItem(vibeSong) },
+                  onSearchClick = {
+                    navController.navigate(Screens.Search.route) {
+                      launchSingleTop = true
+                    }
+                  },
+                )
+              }
+            }
+          }
+
+          val recentTiles = recentVibeTiles
+          if (recentTiles.isNotEmpty()) {
+            item(key = "home_recent_title") {
+              NavigationTitle(
+                title = "Recently Played",
+                modifier = Modifier.padding(horizontal = 4.dp),
+              )
+            }
+            item(key = "home_recent_list") {
+              LazyRow(
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+              ) {
+                items(recentTiles, key = { it.id }) { tile ->
+                  RecentlyPlayedTile(
+                    title = tile.title,
+                    subtitle = tile.album?.title ?: tile.artists.joinToString(", ") { it.name },
+                    artworkUrl = tile.thumbnailUrl,
+                    isActive = tile.id == mediaMetadata?.id,
+                    onClick = {
+                      playerConnection.playQueue(
+                        ListQueue(
+                          title = tile.title,
+                          items = listOf(tile.toMediaMetadata().toMediaItem()),
+                        ),
+                      )
+                    },
+                  )
+                }
+              }
+            }
+          }
         }
 
         item(key = "home_chips") {
