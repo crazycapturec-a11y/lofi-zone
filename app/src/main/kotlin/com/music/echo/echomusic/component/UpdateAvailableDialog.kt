@@ -196,7 +196,10 @@ fun UpdateAvailableDialog(
             onClick = {
               // Upstream sent this to its website. Loopify downloads the APK in-app and
               // then hands off to the system installer, so no browser is involved.
-              launchUpdateDownload(context = context, version = version)
+              echo.music.iad1tya.echomusic.updater.downloadmanager.UpdateDownloader.start(
+                context = context,
+                version = version,
+              )
               onDismiss()
             },
             shape = actionShape,
@@ -209,41 +212,3 @@ fun UpdateAvailableDialog(
   }
 }
 
-/**
- * Enqueues the download of the release APK for [version] and surfaces progress in the
- * notification shade. The worker installs nothing by itself; on completion it opens the
- * system installer (Android forbids a silent install).
- */
-private fun launchUpdateDownload(context: android.content.Context, version: String) {
-  val apkUrl =
-    "https://github.com/crazycapturec-a11y/lofi-zone/releases/download/$version/loopify.apk"
-  val constraints =
-    androidx.work.Constraints.Builder()
-      .setRequiredNetworkType(androidx.work.NetworkType.CONNECTED)
-      .build()
-  val request =
-    androidx.work.OneTimeWorkRequestBuilder<
-        echo.music.iad1tya.echomusic.updater.downloadmanager.UpdateDownloadWorker
-      >()
-      .setInputData(
-        androidx.work.workDataOf(
-          "apk_url" to apkUrl,
-          "version" to version,
-          "file_size" to "",
-        )
-      )
-      .setConstraints(constraints)
-      .setBackoffCriteria(
-        androidx.work.BackoffPolicy.EXPONENTIAL,
-        10,
-        java.util.concurrent.TimeUnit.SECONDS,
-      )
-      .addTag("update_download")
-      .build()
-  androidx.work.WorkManager.getInstance(context)
-    .enqueueUniqueWork(
-      "update_download",
-      androidx.work.ExistingWorkPolicy.REPLACE,
-      request,
-    )
-}

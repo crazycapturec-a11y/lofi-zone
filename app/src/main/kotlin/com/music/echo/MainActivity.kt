@@ -364,6 +364,7 @@ class MainActivity : ComponentActivity() {
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     setIntent(intent)
+    handleUpdateDownloadIntent(intent)
     if (::navController.isInitialized) {
       handleDeepLinkIntent(intent, navController)
       handleRecognitionIntent(intent, navController)
@@ -402,6 +403,8 @@ class MainActivity : ComponentActivity() {
     } catch (e: Exception) {
       timber.log.Timber.e(e, "Failed to pre-start MusicService for warmup")
     }
+
+    handleUpdateDownloadIntent(intent)
 
     window.decorView.layoutDirection = View.LAYOUT_DIRECTION_LTR
     WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -2286,6 +2289,30 @@ class MainActivity : ComponentActivity() {
       }
     }
   }
+
+  /**
+   * A tap on the update notification carries [UpdateNotificationHelper.EXTRA_START_UPDATE_DOWNLOAD].
+   * That tap is the
+   * consent, so the APK download starts here — in-app, via WorkManager — instead of opening a
+   * browser. The version travels in the intent so a stale notification cannot download a fresh
+   * release for a version that no longer exists.
+   */
+  private fun handleUpdateDownloadIntent(intent: Intent?) {
+    intent ?: return
+    if (!intent.getBooleanExtra(UpdateNotificationHelper.EXTRA_START_UPDATE_DOWNLOAD, false)) return
+    intent.removeExtra(UpdateNotificationHelper.EXTRA_START_UPDATE_DOWNLOAD)
+    val version = intent.getStringExtra(UpdateNotificationHelper.EXTRA_UPDATE_VERSION)
+    intent.removeExtra(UpdateNotificationHelper.EXTRA_UPDATE_VERSION)
+    if (version.isNullOrBlank()) return
+    runCatching {
+      echo.music.iad1tya.echomusic.updater.downloadmanager.UpdateDownloader.start(
+        context = applicationContext,
+        version = version,
+      )
+    }
+      .onFailure { timber.log.Timber.e(it, "Could not start the in-app update download") }
+  }
+
 }
 
 val LocalDatabase = staticCompositionLocalOf<MusicDatabase> { error("No database provided") }

@@ -16,6 +16,8 @@ import echo.music.iad1tya.R
 object UpdateNotificationHelper {
   private const val CHANNEL_ID = "updates"
   private const val NOTIFICATION_ID = 1001
+  const val EXTRA_START_UPDATE_DOWNLOAD = "start_update_download"
+  const val EXTRA_UPDATE_VERSION = "update_version"
 
   fun showUpdateNotification(context: Context, versionName: String) {
     val nm = context.getSystemService(NotificationManager::class.java)
@@ -30,48 +32,20 @@ object UpdateNotificationHelper {
       nm.createNotificationChannel(channel)
     }
 
-    // Tapping the notification now downloads the APK in-app. Upstream opened its
-    // website from here, which is why an "update" ended in a browser.
-    val apkUrl =
-      "https://github.com/crazycapturec-a11y/lofi-zone/releases/download/$versionName/loopify.apk"
-    val constraints =
-      androidx.work.Constraints.Builder()
-        .setRequiredNetworkType(androidx.work.NetworkType.CONNECTED)
-        .build()
-    val request =
-      androidx.work.OneTimeWorkRequestBuilder<
-          echo.music.iad1tya.echomusic.updater.downloadmanager.UpdateDownloadWorker
-        >()
-        .setInputData(
-          androidx.work.workDataOf(
-            "apk_url" to apkUrl,
-            "version" to versionName,
-            "file_size" to "",
-          )
-        )
-        .setConstraints(constraints)
-        .addTag("update_download")
-        .build()
-
+    // Tapping the notification opens the app and starts the in-app download. Nothing is
+    // downloaded until the user actually taps; silently fetching 200 MB from a notice they
+    // have not acted on would be hostile, and Play policy treats it as such.
     val intent =
       Intent(context, echo.music.iad1tya.MainActivity::class.java).apply {
         action = Intent.ACTION_VIEW
-        putExtra("start_update_download", true)
+        putExtra(EXTRA_START_UPDATE_DOWNLOAD, true)
+        // The router in MainActivity consumes this and starts UpdateDownloadWorker.
+        putExtra(EXTRA_UPDATE_VERSION, versionName)
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
       }
 
     val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     val pending = PendingIntent.getActivity(context, NOTIFICATION_ID, intent, flags)
-
-    // The tap is the consent, so start the download immediately rather than waiting for
-    // another confirmation. The worker posts its own progress and completion notices.
-    runCatching {
-      androidx.work.WorkManager.getInstance(context)
-        .enqueueUniqueWork(
-          "update_download",
-          androidx.work.ExistingWorkPolicy.REPLACE,
-          request,
-        )
-    }
 
     val notif =
       NotificationCompat.Builder(context, CHANNEL_ID)
