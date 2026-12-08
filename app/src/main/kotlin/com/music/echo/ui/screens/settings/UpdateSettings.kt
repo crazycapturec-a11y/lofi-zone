@@ -134,7 +134,9 @@ fun UpdateSettings(
               }
             },
             onClick = {
-              context.safeOpenUri("https://echomusic.fun")
+              // Opens the in-app updater screen (check / download / changelog) instead of
+              // sending the user to upstream's website.
+              navController.navigate("update")
             },
           ),
         ),
@@ -142,7 +144,7 @@ fun UpdateSettings(
 
     Text(
       text =
-        "To download updates, you will be redirected to our official site containing ads. This helps fund the app's development. Thank you for your support!",
+        "Updates download inside the app, then Android asks you to confirm the install. There are no ads and no browser redirect."
       style = MaterialTheme.typography.bodySmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
       modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),

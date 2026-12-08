@@ -11,7 +11,6 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import androidx.core.net.toUri
 import echo.music.iad1tya.R
 
 object UpdateNotificationHelper {
@@ -31,11 +30,48 @@ object UpdateNotificationHelper {
       nm.createNotificationChannel(channel)
     }
 
-    val apkUrl = "https://echomusic.fun"
-    val intent = Intent(Intent.ACTION_VIEW, apkUrl.toUri())
+    // Tapping the notification now downloads the APK in-app. Upstream opened its
+    // website from here, which is why an "update" ended in a browser.
+    val apkUrl =
+      "https://github.com/crazycapturec-a11y/lofi-zone/releases/download/$versionName/loopify.apk"
+    val constraints =
+      androidx.work.Constraints.Builder()
+        .setRequiredNetworkType(androidx.work.NetworkType.CONNECTED)
+        .build()
+    val request =
+      androidx.work.OneTimeWorkRequestBuilder<
+          echo.music.iad1tya.echomusic.updater.downloadmanager.UpdateDownloadWorker
+        >()
+        .setInputData(
+          androidx.work.workDataOf(
+            "apk_url" to apkUrl,
+            "version" to versionName,
+            "file_size" to "",
+          )
+        )
+        .setConstraints(constraints)
+        .addTag("update_download")
+        .build()
+
+    val intent =
+      Intent(context, echo.music.iad1tya.MainActivity::class.java).apply {
+        action = Intent.ACTION_VIEW
+        putExtra("start_update_download", true)
+      }
 
     val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     val pending = PendingIntent.getActivity(context, NOTIFICATION_ID, intent, flags)
+
+    // The tap is the consent, so start the download immediately rather than waiting for
+    // another confirmation. The worker posts its own progress and completion notices.
+    runCatching {
+      androidx.work.WorkManager.getInstance(context)
+        .enqueueUniqueWork(
+          "update_download",
+          androidx.work.ExistingWorkPolicy.REPLACE,
+          request,
+        )
+    }
 
     val notif =
       NotificationCompat.Builder(context, CHANNEL_ID)
