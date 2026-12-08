@@ -166,7 +166,7 @@ fun getTypography(brandFont: FontFamily, plainFont: FontFamily = FontFamily.Defa
     headlineSmall =
       TextStyle(
         fontFamily = brandFont,
-        fontWeight = FontWeight.Normal,
+        fontWeight = FontWeight.SemiBold,
         fontSize = 24.sp,
         lineHeight = 32.sp,
         letterSpacing = 0.sp,
@@ -174,7 +174,7 @@ fun getTypography(brandFont: FontFamily, plainFont: FontFamily = FontFamily.Defa
     titleLarge =
       TextStyle(
         fontFamily = brandFont,
-        fontWeight = FontWeight.Normal,
+        fontWeight = FontWeight.SemiBold,
         fontSize = 22.sp,
         lineHeight = 28.sp,
         letterSpacing = 0.sp,
@@ -185,7 +185,7 @@ fun getTypography(brandFont: FontFamily, plainFont: FontFamily = FontFamily.Defa
         fontWeight = FontWeight.Medium,
         fontSize = 16.sp,
         lineHeight = 24.sp,
-        letterSpacing = 0.15.sp,
+        letterSpacing = 0.1.sp,
       ),
     titleSmall =
       TextStyle(
@@ -197,31 +197,31 @@ fun getTypography(brandFont: FontFamily, plainFont: FontFamily = FontFamily.Defa
       ),
     bodyLarge =
       TextStyle(
-        fontFamily = plainFont,
+        fontFamily = brandFont,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 24.sp,
-        letterSpacing = 0.5.sp,
+        letterSpacing = 0.1.sp,
       ),
     bodyMedium =
       TextStyle(
-        fontFamily = plainFont,
+        fontFamily = brandFont,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
         lineHeight = 20.sp,
-        letterSpacing = 0.25.sp,
+        letterSpacing = 0.05.sp,
       ),
     bodySmall =
       TextStyle(
-        fontFamily = plainFont,
+        fontFamily = brandFont,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 16.sp,
-        letterSpacing = 0.4.sp,
+        letterSpacing = 0.15.sp,
       ),
     labelLarge =
       TextStyle(
-        fontFamily = plainFont,
+        fontFamily = brandFont,
         fontWeight = FontWeight.Medium,
         fontSize = 14.sp,
         lineHeight = 20.sp,
@@ -229,19 +229,19 @@ fun getTypography(brandFont: FontFamily, plainFont: FontFamily = FontFamily.Defa
       ),
     labelMedium =
       TextStyle(
-        fontFamily = plainFont,
+        fontFamily = brandFont,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 16.sp,
-        letterSpacing = 0.5.sp,
+        letterSpacing = 0.1.sp,
       ),
     labelSmall =
       TextStyle(
-        fontFamily = plainFont,
+        fontFamily = brandFont,
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
         lineHeight = 16.sp,
-        letterSpacing = 0.5.sp,
+        letterSpacing = 0.1.sp,
       ),
   )
 
@@ -309,7 +309,7 @@ val AppTypography =
         fontWeight = FontWeight.Medium,
         fontSize = 16.sp,
         lineHeight = 24.sp,
-        letterSpacing = 0.15.sp,
+        letterSpacing = 0.1.sp,
       ),
     titleSmall =
       TextStyle(
@@ -325,7 +325,7 @@ val AppTypography =
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 24.sp,
-        letterSpacing = 0.5.sp,
+        letterSpacing = 0.1.sp,
       ),
     bodyMedium =
       TextStyle(
@@ -333,7 +333,7 @@ val AppTypography =
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
         lineHeight = 20.sp,
-        letterSpacing = 0.25.sp,
+        letterSpacing = 0.05.sp,
       ),
     bodySmall =
       TextStyle(
@@ -341,7 +341,7 @@ val AppTypography =
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 16.sp,
-        letterSpacing = 0.4.sp,
+        letterSpacing = 0.15.sp,
       ),
     labelLarge =
       TextStyle(
@@ -357,7 +357,7 @@ val AppTypography =
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 16.sp,
-        letterSpacing = 0.5.sp,
+        letterSpacing = 0.1.sp,
       ),
     labelSmall =
       TextStyle(
@@ -365,6 +365,6 @@ val AppTypography =
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
         lineHeight = 16.sp,
-        letterSpacing = 0.5.sp,
+        letterSpacing = 0.1.sp,
       ),
   )

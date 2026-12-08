@@ -298,7 +298,11 @@ fun AppNavigationBar(
   glassEnabled: Boolean = false,
   onSearchLongClick: (() -> Unit)? = null,
 ) {
-  val containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer
+  // Neutral bar; the violet belongs on the selected-tab pill, not the whole surface.
+  // NavigationBar paints its own surfaceTint over containerColor, which is what made the
+  // bar look lavender - surfaceContainerLowest has no violet cast.
+  val containerColor =
+    if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainerLowest
   val contentColor = if (pureBlack) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
   val haptics = LocalHapticFeedback.current
   val viewConfiguration = LocalViewConfiguration.current

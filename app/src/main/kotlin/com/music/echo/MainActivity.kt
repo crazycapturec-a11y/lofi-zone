@@ -1341,10 +1341,14 @@ class MainActivity : ComponentActivity() {
                     title = {
                       Text(
                         text = currentTitle,
+                        // 24sp Bold on a scrolling bar felt shouty and crowded the
+                        // action icons; 22sp SemiBold with tight tracking reads calmer
+                        // and still anchors the screen.
                         style =
                           MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 24.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 22.sp,
+                            letterSpacing = (-0.2).sp,
                           ),
                       )
                     },
@@ -1443,7 +1447,7 @@ class MainActivity : ComponentActivity() {
                     colors =
                       TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.surface,
-                        scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                        scrolledContainerColor = MaterialTheme.colorScheme.surface,
                         titleContentColor = MaterialTheme.colorScheme.onSurface,
                         actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,

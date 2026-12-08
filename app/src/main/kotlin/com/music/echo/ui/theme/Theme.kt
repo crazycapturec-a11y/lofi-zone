@@ -5,6 +5,8 @@ import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
@@ -98,19 +100,29 @@ fun echomusicTheme(
 
   val colorScheme =
     remember(baseColorScheme, pureBlack, darkTheme, isMonochrome) {
-      if (darkTheme && pureBlack) {
-        baseColorScheme.pureBlack(true)
-      } else {
-        baseColorScheme
+      when {
+        // Pure black wins if the user asked for OLED black.
+        darkTheme && pureBlack -> baseColorScheme.pureBlack(true)
+        // Otherwise use the curated dark ramp: Material's generated surfaces are
+        // noticeably violet-washed, which reads as tinted rather than premium.
+        darkTheme -> baseColorScheme.professionalDark()
+        else -> baseColorScheme
       }
     }
 
   MaterialTheme(
     colorScheme = colorScheme,
     typography = getTypography(brandFont),
+    // A single coherent radius scale. Previously only extraSmall was overridden (to 24dp),
+    // which is why unrelated components disagreed: 24dp chips next to 4dp cards next to
+    // square buttons. Ascending values make nesting look deliberate.
     shapes =
-      androidx.compose.material3.MaterialTheme.shapes.copy(
-        extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+      Shapes(
+        extraSmall = RoundedCornerShape(10.dp),
+        small = RoundedCornerShape(14.dp),
+        medium = RoundedCornerShape(18.dp),
+        large = RoundedCornerShape(24.dp),
+        extraLarge = RoundedCornerShape(30.dp),
       ),
     content = content,
   )
@@ -139,6 +151,29 @@ fun Bitmap.extractGradientColors(): List<Color> {
   return if (orderedColors.size >= 2) listOf(Color(orderedColors[0]), Color(orderedColors[1]))
   else listOf(Color(0xFF595959), Color(0xFF0D0D0D))
 }
+
+/**
+ * A neutral, tightly-stepped dark surface ramp with only a whisper of violet. Material's
+ * generated dark palette tints every container, which makes the whole app look washed
+ * out; a near-neutral ramp with strong step-to-step contrast looks deliberate and keeps
+ * the violet accent reading as an accent.
+ */
+fun ColorScheme.professionalDark(): ColorScheme =
+  copy(
+    background = Color(0xFF08070C),
+    onBackground = Color(0xFFEDEBF2),
+    surface = Color(0xFF08070C),
+    onSurface = Color(0xFFEDEBF2),
+    surfaceVariant = Color(0xFF1A1822),
+    onSurfaceVariant = Color(0xFFA9A5B8),
+    surfaceContainerLowest = Color(0xFF050408),
+    surfaceContainerLow = Color(0xFF0E0D14),
+    surfaceContainer = Color(0xFF12111A),
+    surfaceContainerHigh = Color(0xFF191822),
+    surfaceContainerHighest = Color(0xFF221F2C),
+    outline = Color(0xFF3A3746),
+    outlineVariant = Color(0xFF24212E),
+  )
 
 fun ColorScheme.pureBlack(apply: Boolean) =
   if (apply)
