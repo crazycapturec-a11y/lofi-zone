@@ -632,8 +632,18 @@ private fun formatGitHubDate(githubDate: String): String =
   }
 
 fun isNewerVersion(latestVersion: String, currentVersion: String): Boolean {
-  val latestVersionClean = latestVersion.removePrefix("b").removePrefix("v")
-  val currentVersionClean = currentVersion.removePrefix("b").removePrefix("v")
+  // Strip any suffix after '-' (e.g. "1.4.14-loopify"). Without this, the last
+  // dotted segment ("14-loopify") fails toIntOrNull() and becomes 0, so a newer
+  // tagged release looks older than the installed version and the update is
+  // never offered.
+  fun normalise(raw: String): String {
+    val noPrefix = raw.trim().removePrefix("b").removePrefix("v")
+    val dash = noPrefix.indexOf('-')
+    return if (dash >= 0) noPrefix.substring(0, dash) else noPrefix
+  }
+
+  val latestVersionClean = normalise(latestVersion)
+  val currentVersionClean = normalise(currentVersion)
 
   val latestParts = latestVersionClean.split(".").map { it.toIntOrNull() ?: 0 }
   val currentParts = currentVersionClean.split(".").map { it.toIntOrNull() ?: 0 }
