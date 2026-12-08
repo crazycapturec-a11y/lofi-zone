@@ -3,6 +3,7 @@ package echo.music.iad1tya.ui.screens.library
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.asPaddingValues
@@ -250,6 +251,23 @@ fun LibraryMixScreen(
 
   val headerContent =
     @Composable {
+      // The design gives each page a heading of its own; Library had only a sort row, which read
+      // as a pile of controls with nothing saying what the page was.
+      Column(modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp)) {
+        androidx.compose.material3.Text(
+          text = stringResource(R.string.filter_library),
+          style = MaterialTheme.typography.headlineMedium,
+          fontWeight = FontWeight.SemiBold,
+          color = MaterialTheme.colorScheme.onSurface,
+        )
+        androidx.compose.material3.Text(
+          text = "Playlists, albums and everything you saved",
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          modifier = Modifier.padding(top = 2.dp, bottom = 4.dp),
+        )
+      }
+
       Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 2.dp),
