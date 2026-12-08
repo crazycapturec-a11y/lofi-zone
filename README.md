@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.png" alt="Lofi Music Logo"/>
+  <img src="assets/banner.png" alt="Loopify Music Logo"/>
 
   <p><b>A modern Android music app with ad-free streaming, synced lyrics, offline playback, and an intuitive user experience.</b></p>
 </div>
@@ -13,16 +13,16 @@
 
 ## Overview
 
-Lofi Music delivers a seamless, premium listening experience by leveraging YouTube Music's vast library — without the ads. It adds powerful extras including offline downloads, real-time synchronized lyrics, and environment-aware music recognition.
+Loopify Music delivers a seamless, premium listening experience by leveraging YouTube Music's vast library — without the ads. It adds powerful extras including offline downloads, real-time synchronized lyrics, and environment-aware music recognition.
 
 > [!IMPORTANT]
-> **In-app OTA updates have been permanently removed.** Please update manually via the website. Lofi Music is completely free and ad-free; the few ads shown during a manual download help support the ongoing development of this project. Please do not open issues requesting to bring this back. Thank you for your support!
+> **In-app OTA updates have been permanently removed.** Please update manually via the website. Loopify Music is completely free and ad-free; the few ads shown during a manual download help support the ongoing development of this project. Please do not open issues requesting to bring this back. Thank you for your support!
 
 ---
 
 ## Community
 
-**Discord**: [Join the Lofi Music Discord server](https://discord.gg/Xt5hgsJJuA)
+**Discord**: [Join the Loopify Music Discord server](https://discord.gg/Xt5hgsJJuA)
 
 ---
 
@@ -36,11 +36,10 @@ Lofi Music delivers a seamless, premium listening experience by leveraging YouTu
 
 - [Overview](#overview)
 - [Features](#features)
-- [Lofi Connect (Cross-Device Sync & Handoff)](#lofi-connect-cross-device-sync--handoff)
+- [Loopify Connect (Cross-Device Sync & Handoff)](#lofi-connect-cross-device-sync--handoff)
 - [320 kbps Audio Extension](#320-kbps-audio-extension)
 - [Lossless Audio Extension](#lossless-audio-extension)
 - [Installation & Setup](#installation--setup)
-- [Support the Project](#support-the-project)
 - [Contributors](#contributors)
 - [Special Thanks](#special-thanks)
 
@@ -50,7 +49,7 @@ Lofi Music delivers a seamless, premium listening experience by leveraging YouTu
 
 ### What's New
 
-> **Music DNA (New!)** — Instantly uncover the backstory of any track. Lofi Music queries Genius for deep track annotations, and intelligently falls back to Wikipedia API extracts for regional or obscure tracks where crowd-sourced meanings are missing.
+> **Music DNA (New!)** — Instantly uncover the backstory of any track. Loopify Music queries Genius for deep track annotations, and intelligently falls back to Wikipedia API extracts for regional or obscure tracks where crowd-sourced meanings are missing.
 
 <br>
 
@@ -71,11 +70,11 @@ Lofi Music delivers a seamless, premium listening experience by leveraging YouTu
 </details>
 
 <details>
-<summary><b>Discovery & Lofi Find</b></summary>
+<summary><b>Discovery & Loopify Find</b></summary>
 <br>
 
-- **Lofi Find** — Identify songs playing around you using advanced audio recognition.
-- **Lofi Brain** — An intelligent, on-device engine that analyzes your listening momentum and auto-injects perfectly aligned tracks into your queue.
+- **Loopify Find** — Identify songs playing around you using advanced audio recognition.
+- **Loopify Brain** — An intelligent, on-device engine that analyzes your listening momentum and auto-injects perfectly aligned tracks into your queue.
 - **Smart Recommendations** — Personalized suggestions based on your listening history.
 - **Comprehensive Browsing** — Explore Charts, Podcasts, Moods, and Genres.
 
@@ -130,17 +129,17 @@ Lofi Music delivers a seamless, premium listening experience by leveraging YouTu
 
 ---
 
-## Lofi Connect (Cross-Device Sync & Handoff)
+## Loopify Connect (Cross-Device Sync & Handoff)
 
-**Lofi Connect** links **Lofi Music (Android)** with **[Lofi Music Desktop](https://github.com/EchoMusicApp/Desktop)** over your local Wi-Fi network — with zero cloud servers.
+**Loopify Connect** links **Loopify Music (Android)** with **[Loopify Music Desktop](https://github.com/EchoMusicApp/Desktop)** over your local Wi-Fi network — with zero cloud servers.
 
 ### Key Capabilities
-- **6-Digit Device Pairing**: Open **Settings → Lofi Connect** (right below **Account**) and tap your Desktop to generate a 6-digit code (auto-refreshes every 60s), or initiate pairing from Desktop and enter the code in the Android popup.
+- **6-Digit Device Pairing**: Open **Settings → Loopify Connect** (right below **Account**) and tap your Desktop to generate a 6-digit code (auto-refreshes every 60s), or initiate pairing from Desktop and enter the code in the Android popup.
 - **Automatic Google Account Login**: Automatically signs Desktop into your YouTube Music Google account upon binding.
 - **Bidirectional Local & Spotify Playlist Sync**: Keeps locally created playlists synced between Android and Desktop with zero overlap/duplicates, and syncs your connected Spotify playlists to Desktop's Library.
 - **Podcast Progress Sync**: Merges episode timestamps and finished status across devices.
 - **5-Minute Auto-Sync & Force Sync**: Automatically syncs every 5 minutes in the background, with a **Force Sync** button and timestamped sync history log showing what synced and when.
-- **Seamless Playback Handoff & Remote Control**: Switch playback between **This Phone** and your paired Desktop from the player's audio output sheet or **Settings → Lofi Connect**. Control play/pause, exact seek position, next/previous, volume, shuffle, and repeat from either device.
+- **Seamless Playback Handoff & Remote Control**: Switch playback between **This Phone** and your paired Desktop from the player's audio output sheet or **Settings → Loopify Connect**. Control play/pause, exact seek position, next/previous, volume, shuffle, and repeat from either device.
 
 📖 **Full Guide**: See [docs/ECHO_CONNECT.md](./docs/ECHO_CONNECT.md) for step-by-step setup, pairing, sync details, and troubleshooting.
 
@@ -148,9 +147,9 @@ Lofi Music delivers a seamless, premium listening experience by leveraging YouTu
 
 ## 320 kbps Audio Extension
 
-Want to experience crystal-clear, high-bitrate **320 kbps** audio in Lofi Music?
+Want to experience crystal-clear, high-bitrate **320 kbps** audio in Loopify Music?
 
-By default, YouTube Music delivers standard streaming quality. Lofi Music includes built-in support for third-party extension sources, allowing you to stream high-fidelity **320 kbps** audio directly within the app using the official 320 kbps extension!
+By default, YouTube Music delivers standard streaming quality. Loopify Music includes built-in support for third-party extension sources, allowing you to stream high-fidelity **320 kbps** audio directly within the app using the official 320 kbps extension!
 
 Visit the official repository to get started:  
 **[https://github.com/EchoMusicApp/320kbs-extension](https://github.com/EchoMusicApp/320kbs-extension)**
@@ -161,8 +160,8 @@ Visit the official repository to get started:
    - Go to [EchoMusicApp/320kbs-extension](https://github.com/EchoMusicApp/320kbs-extension).
    - Follow the setup and deployment instructions in the repository to deploy or obtain your extension server endpoint.
 
-2. **Add the Server in Lofi Music**:
-   - Open the Lofi Music app on your Android device.
+2. **Add the Server in Loopify Music**:
+   - Open the Loopify Music app on your Android device.
    - Tap your profile avatar in the top-right corner to open the **Account** sheet.
    - Tap **Extensions** to open the Extension Sources settings.
    - Scroll down to the **Add new** section and tap **Add Custom Server**.
@@ -171,16 +170,16 @@ Visit the official repository to get started:
 
 3. **Set Playback Priority**:
    - In the **Extensions** menu, ensure **Prefer Extension Audio** is toggled **ON**.
-   - With this enabled, Lofi Music will automatically search and stream high-bitrate 320 kbps audio from your extension before falling back to YouTube Music.
+   - With this enabled, Loopify Music will automatically search and stream high-bitrate 320 kbps audio from your extension before falling back to YouTube Music.
    - Enjoy studio-quality 320 kbps playback with real-time format and bitrate indicators on the now playing screen!
 
 ---
 
 ## Lossless Audio Extension
 
-Want to experience studio-master **Lossless (FLAC / ALAC)** and **Hi-Res Audio** (up to 24-bit / 192 kHz) directly in Lofi Music?
+Want to experience studio-master **Lossless (FLAC / ALAC)** and **Hi-Res Audio** (up to 24-bit / 192 kHz) directly in Loopify Music?
 
-Lofi Music features a dedicated lossless audio pipeline with bit-perfect DAC pass-through, real-time Bluetooth codec telemetry (LDAC, aptX HD), and live format badges (`FLAC`, `Hi-Res`, `Bit-Perfect`). By connecting the official **Lossless Extension**, you can stream uncompressed, bit-perfect music from lossless providers directly within the app!
+Loopify Music features a dedicated lossless audio pipeline with bit-perfect DAC pass-through, real-time Bluetooth codec telemetry (LDAC, aptX HD), and live format badges (`FLAC`, `Hi-Res`, `Bit-Perfect`). By connecting the official **Lossless Extension**, you can stream uncompressed, bit-perfect music from lossless providers directly within the app!
 
 Visit the official repository to get started:  
 **[https://github.com/EchoMusicApp/lossless-extension](https://github.com/EchoMusicApp/lossless-extension)**
@@ -191,8 +190,8 @@ Visit the official repository to get started:
    - Go to [EchoMusicApp/lossless-extension](https://github.com/EchoMusicApp/lossless-extension).
    - Follow the setup and deployment instructions to deploy your lossless provider instance (e.g., via Vercel, Railway, Docker, or self-hosted server) or obtain your custom lossless endpoint URL.
 
-2. **Add the Lossless Server in Lofi Music**:
-   - Open the Lofi Music app on your Android device.
+2. **Add the Lossless Server in Loopify Music**:
+   - Open the Loopify Music app on your Android device.
    - Tap your profile avatar (or the **Settings** gear icon) to open the **Account / Settings** sheet.
    - Tap **Extensions** to open the Extension Sources screen.
    - Scroll down to the **Add new** section and tap **Add Custom Server**.
@@ -203,9 +202,9 @@ Visit the official repository to get started:
 
 3. **Configure Playback Priority & Audio Pipeline**:
    - In the **Extensions** menu, ensure **Prefer Extension Audio** is toggled **ON**.
-   - When enabled, Lofi Music will prioritize searching and streaming uncompressed FLAC/ALAC audio from your lossless server before falling back to YouTube Music.
+   - When enabled, Loopify Music will prioritize searching and streaming uncompressed FLAC/ALAC audio from your lossless server before falling back to YouTube Music.
    - *(Optional — Audiophile Hardware)*:
-     - **External USB DAC**: Connect a USB DAC via OTG to automatically activate Lofi Music's **Bit-Perfect Audio Pipeline**, bypassing Android's OS resampling engine (`Bit-Perfect • 24-bit / 192 kHz`).
+     - **External USB DAC**: Connect a USB DAC via OTG to automatically activate Loopify Music's **Bit-Perfect Audio Pipeline**, bypassing Android's OS resampling engine (`Bit-Perfect • 24-bit / 192 kHz`).
      - **Hi-Res Bluetooth**: Connect headphones supporting LDAC, aptX HD, or LC3 to view real-time Bluetooth telemetry and the gold **Hi-Res** badge on the player.
 
 4. **Verify Lossless Playback**:
@@ -255,45 +254,9 @@ Download the latest pre-compiled APK from the [Releases Page](https://github.com
 
 ---
 
-## Support the Project
-
-If Lofi Music has been useful to you, consider supporting its development.
-
-<div align="left">
-  <table style="margin: 0 auto; border-collapse: collapse; border: none;">
-    <tr>
-      <td align="center" style="padding: 15px; border: none;">
-        <a href="https://buymeacoffee.com/iad1tya" style="text-decoration:none;"><img src="assets/bmac.png" alt="Buy Me A Coffee Logo" width="140" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/></a>
-      </td>
-      <td align="center" style="padding: 15px; border: none;">
-        <a href="https://intradeus.github.io/http-protocol-redirector/?r=upi://pay?pa=iad1tya@upi&pn=Aditya%20Yadav&am=&tn=Thank%20You" style="text-decoration:none;"><img src="assets/UPI.png" alt="UPI Logo" width="140" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/></a>
-      </td>
-      <td align="center" style="padding: 15px; border: none;">
-        <a href="https://www.patreon.com/cw/iad1tya" style="text-decoration:none;"><img src="assets/patreon3.webp" alt="Patreon Logo" width="140" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/></a>
-      </td>
-    </tr>
-  </table>
-</div>
-
-<br>
-
-<details>
-<summary><b>Cryptocurrency Options</b></summary>
-<br>
-
-| Network      | Address                                        |
-| :----------- | :--------------------------------------------- |
-| **Bitcoin**  | `bc1qcvyr7eekha8uytmffcvgzf4h7xy7shqzke35fy`   |
-| **Ethereum** | `0x51bc91022E2dCef9974D5db2A0e22d57B360e700`   |
-| **Solana**   | `9wjca3EQnEiqzqgy7N5iqS1JGXJiknMQv6zHgL96t94S` |
-
-</details>
-
----
-
 ## Contributors
 
-Without the support of this incredible open-source community, none of this would be possible. Thank you to everyone who has contributed to Lofi Music!
+Without the support of this incredible open-source community, none of this would be possible. Thank you to everyone who has contributed to Loopify Music!
 
 <!-- readme: contributors -start -->
 <table>
@@ -308,7 +271,7 @@ Without the support of this incredible open-source community, none of this would
 
 ## Special Thanks
 
-Lofi Music stands on the shoulders of several excellent open-source projects. Sincere thanks to:
+Loopify Music stands on the shoulders of several excellent open-source projects. Sincere thanks to:
 
 | Project                                                                                                                   | Description                                         |
 | :------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------------- |
@@ -317,7 +280,7 @@ Lofi Music stands on the shoulders of several excellent open-source projects. Si
 | **[ArchiveTune](https://github.com/koiverse/ArchiveTune)**                                                                | Material You UI inspiration                         |
 | **[Better Lyrics](https://better-lyrics.boidu.dev/)**                                                                     | Lyrics enhancement and synchronization              |
 | **[SimpMusic](https://github.com/maxrave-dev/SimpMusic)**                                                                 | Lyrics implementation reference                     |
-| **[Music Recognizer](https://github.com/aleksey-saenko/MusicRecognizer)**                                                 | Audio recognition (Lofi Find)                       |
+| **[Music Recognizer](https://github.com/aleksey-saenko/MusicRecognizer)**                                                 | Audio recognition (Loopify Find)                       |
 | **[BravePipe](https://github.com/bravepipeproject/BravePipe)**                                                            | Decryption handling and backup playback engine      |
 
 ---
@@ -326,15 +289,15 @@ Lofi Music stands on the shoulders of several excellent open-source projects. Si
 
 ### 1. 100% Free, Open-Source & Strictly Non-Commercial
 
-Lofi Music is a fully open-source project (FOSS) created purely for educational purposes and personal use. We do not sell this application, nor do we monetize it in any way. There are no advertisements, no premium features, no subscriptions, and no hidden fees within the app. This project has absolutely no commercial value or financial intent.
+Loopify Music is a fully open-source project (FOSS) created purely for educational purposes and personal use. We do not sell this application, nor do we monetize it in any way. There are no advertisements, no premium features, no subscriptions, and no hidden fees within the app. This project has absolutely no commercial value or financial intent.
 
 ### 2. A Custom Browser with Content Filtering
 
-Lofi Music acts strictly as a specialized, third-party web browser and client. It simply parses the publicly available website content and APIs of YouTube and YouTube Music, rendering them in a custom user interface. The ad-free experience it provides is fundamentally no different from using a standard web browser (like Chrome, Firefox, or Brave) equipped with a common ad-blocking extension (such as uBlock Origin).
+Loopify Music acts strictly as a specialized, third-party web browser and client. It simply parses the publicly available website content and APIs of YouTube and YouTube Music, rendering them in a custom user interface. The ad-free experience it provides is fundamentally no different from using a standard web browser (like Chrome, Firefox, or Brave) equipped with a common ad-blocking extension (such as uBlock Origin).
 
 ### 3. Support Content Creators
 
-We deeply respect the hard work of artists, musicians, and content creators. We strongly encourage all users to subscribe to [YouTube Premium](https://www.youtube.com/premium). Purchasing a Premium subscription is the best way to financially support the creators you listen to and ensure the continued growth of the platform. Lofi Music is built as a proof-of-concept for developers and enthusiasts, not to harm creators' revenues.
+We deeply respect the hard work of artists, musicians, and content creators. We strongly encourage all users to subscribe to [YouTube Premium](https://www.youtube.com/premium). Purchasing a Premium subscription is the best way to financially support the creators you listen to and ensure the continued growth of the platform. Loopify Music is built as a proof-of-concept for developers and enthusiasts, not to harm creators' revenues.
 
 ### 4. No Hosting of Copyrighted Material
 
@@ -342,7 +305,7 @@ We do not host, upload, distribute, or store any audio, video, or copyrighted me
 
 ### 5. User Responsibility & Legal Contact
 
-The software is provided "AS IS", without warranty of any kind. The developers of Lofi Music do not encourage or condone piracy. Users are solely responsible for ensuring their usage of this app complies with their local copyright laws and the Terms of Service of the platforms they access.
+The software is provided "AS IS", without warranty of any kind. The developers of Loopify Music do not encourage or condone piracy. Users are solely responsible for ensuring their usage of this app complies with their local copyright laws and the Terms of Service of the platforms they access.
 
 Because we do not host any media files, we cannot process DMCA takedown requests for audio or video content. However, if you represent a copyright holder or have legal concerns regarding the open-source code itself, please contact us via email at: [hello@echomusic.fun](mailto:hello@echomusic.fun)
 

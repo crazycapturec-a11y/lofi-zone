@@ -265,7 +265,7 @@ object PodcastProgress {
     save(existing.copy(positionMs = 0L, finished = true, updatedAt = System.currentTimeMillis()))
   }
 
-  /** Merges podcast progress received from a LAN peer (e.g. Lofi Music Desktop). */
+  /** Merges podcast progress received from a LAN peer (e.g. Loopify Music Desktop). */
   fun mergeLanEpisode(
     id: String,
     positionMs: Long,

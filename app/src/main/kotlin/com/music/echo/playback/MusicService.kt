@@ -7019,7 +7019,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     /**
      * True when a media button can actually start playback: the service is running and has a
      * queue. Otherwise Media3 would start the service in the foreground and wait for playback
-     * resumption, which Lofi deliberately never provides outside Android Auto, so no notification
+     * resumption, which Loopify deliberately never provides outside Android Auto, so no notification
      * appears and Android raises an ANR ("did not then call Service.startForeground()").
      * Must be called on the main thread (the player is main-looper bound).
      */

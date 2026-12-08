@@ -117,9 +117,9 @@ fun SettingsScreen(
     if (matches("lofi connect", "sync", "desktop", "pair")) {
       add(
         Material3SettingsItem(
-          isHighlighted = (highlightKey == "Lofi Connect"),
+          isHighlighted = (highlightKey == "Loopify Connect"),
           icon = painterResource(R.drawable.ic_echo_connect),
-          title = { Text("Lofi Connect") },
+          title = { Text("Loopify Connect") },
           description = { Text("Pair with Desktop, sync account, playlists & playback") },
           onClick = { navController.navigate("settings/echo_connect") },
         ),
@@ -150,7 +150,7 @@ fun SettingsScreen(
       add(
         Material3SettingsItem(
           icon = painterResource(R.drawable.ic_echo_wrapped),
-          title = { Text("Lofi Wrapped") },
+          title = { Text("Loopify Wrapped") },
           description = { Text("Your year in sound & personal music recap") },
           onClick = { navController.navigate("wrapped") },
         ),

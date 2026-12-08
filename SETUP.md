@@ -1,6 +1,6 @@
 # Setup Instructions
 
-This document provides instructions for setting up the Lofi Music project for development.
+This document provides instructions for setting up the Loopify Music project for development.
 
 ## Prerequisites
 
@@ -74,7 +74,7 @@ KEY_PASSWORD=your_key_password
 
 Open the project in Android Studio or build from the command line.
 
-Lofi Music builds as a **GMS** variant with Cast and Firebase support.
+Loopify Music builds as a **GMS** variant with Cast and Firebase support.
 
 ```bash
 # Debug build
@@ -88,7 +88,7 @@ Lofi Music builds as a **GMS** variant with Cast and Firebase support.
 
 ### 6. Configure AI Translation (Optional)
 
-Lofi Music supports AI-powered lyrics translation. You can configure this in **Settings -> AI Settings**.
+Loopify Music supports AI-powered lyrics translation. You can configure this in **Settings -> AI Settings**.
 
 #### Option A: Using OpenRouter (Default)
 

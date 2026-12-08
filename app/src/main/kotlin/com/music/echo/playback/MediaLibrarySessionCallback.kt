@@ -428,7 +428,7 @@ constructor(
    * Handles playback resumption requests (Android Auto / Automotive OS reconnect).
    *
    * Previously this always returned a never-completing future, so opening Android Auto never
-   * started Lofi and the user had to open the app manually. Now, when the
+   * started Loopify and the user had to open the app manually. Now, when the
    * [AutoplayOnAutomotiveConnectKey] setting is on and the caller is an automotive controller, the
    * current player queue (restored from disk with playWhenReady=false) is offered back so Auto can
    * resume it without manual taps. Every other case keeps the old never-completing behavior so
@@ -1111,7 +1111,7 @@ constructor(
   }
 
   /**
-   * The request without "… on Lofi Music": the assistant can leave the app's name, and the short
+   * The request without "… on Loopify Music": the assistant can leave the app's name, and the short
    * word before it, in the text it passes. The name is the app's own label, so this needs no word
    * list; the word before it is dropped only when it is short, as prepositions are.
    */

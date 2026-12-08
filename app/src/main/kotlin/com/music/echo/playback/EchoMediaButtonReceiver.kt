@@ -11,9 +11,9 @@ import timber.log.Timber
  * Media3's [MediaButtonReceiver], but it only starts [MusicService] in the foreground when a media
  * button can actually start playback.
  *
- * A headset/Bluetooth/car play button pressed while Lofi isn't playing reaches this receiver.
+ * A headset/Bluetooth/car play button pressed while Loopify isn't playing reaches this receiver.
  * Media3 then starts the service as a foreground service and asks the session for playback
- * resumption; Lofi intentionally never resumes outside Android Auto (so a reconnecting device can't
+ * resumption; Loopify intentionally never resumes outside Android Auto (so a reconnecting device can't
  * start music on its own). Nothing plays, no notification is posted, and Android raised an ANR
  * ("Context.startForegroundService() did not then call Service.startForeground()"). The button is
  * now ignored in that case; with a running service and a queue it still resumes as before.

@@ -10,7 +10,7 @@
     "Home: simpler layout ordered like YouTube Music: filters first with Surprise me, shortcuts, YouTube Music's top sections, then personal ones; lighter section titles and song rows; community playlists off by default and the featured carousel switchable in Content settings",
     "Settings: new \"Collapse navigation bar while scrolling\" option under Liquid Glass settings (on by default) for the default bottom navigation bar; turn it off to keep that bar expanded while scrolling. The Apple style floating bar keeps its own shrink behavior",
     "Crossfade: new \"Smooth transition on manual skip\" option (off by default) that quickly fades out and in when you press Next/Previous or pick another song",
-    "Lofi Wrapped Redesign & Listening Age: 18-slide vertical story experience covering Intro Track, Total Minutes & habits, Listening Age (#1006) with returning-user guess-before-reveal, 6 Sound Statuses with custom Canvas art, interactive tap-to-sample Top 5 Genres, Top Songs & Top 3 Song Journeys with discovery dates, flippable Top Album Crate, Top Playlists, Podcast Stats, rich Artist Stats & shareable Top Artist Trading Cards, Listening Place, Year as a Book, multi-year Time Machine, month-by-month Listening Receipts across all categories, Artist/Podcast Thank You cards, and per-slide + summary poster sharing (#1010, #1006)"
+    "Loopify Wrapped Redesign & Listening Age: 18-slide vertical story experience covering Intro Track, Total Minutes & habits, Listening Age (#1006) with returning-user guess-before-reveal, 6 Sound Statuses with custom Canvas art, interactive tap-to-sample Top 5 Genres, Top Songs & Top 3 Song Journeys with discovery dates, flippable Top Album Crate, Top Playlists, Podcast Stats, rich Artist Stats & shareable Top Artist Trading Cards, Listening Place, Year as a Book, multi-year Time Machine, month-by-month Listening Receipts across all categories, Artist/Podcast Thank You cards, and per-slide + summary poster sharing (#1010, #1006)"
   ],
   "bug_fixes": [
     "Queue: fix snackbar saying a song was removed from the playlist when swiping it out of the playback queue (#866)",
@@ -33,8 +33,8 @@
     "Spotify: resolve login failures and session expiration using Vivi Music's mobile user-agent WebView flow, resilient nuance caching with GitHub Gist API fallback, server-time offset fallback, and automatic anonymous token recovery (#854, #884)",
     "Artist page: the artist's video, or the Apple Music motion art of a top song, plays behind the photo instead of in a small square next to the name, with a chip naming the song; no more stretched YouTube clips, and a lighter fade over the header",
     "Player: the progress bar shows the right length for each song, instead of a previous song's length after skipping or a shorter catalog length; seeking no longer jumps to the next song",
-    "Playback: pressing a headset/Bluetooth play button while Lofi isn't playing no longer makes Android report \"Lofi Music isn't responding\"",
-    "Lofi Connect: pairing with the desktop app no longer times out when mobile data is on; the phone now announces its Wi-Fi address instead of a cellular, CLAT or VPN one"
+    "Playback: pressing a headset/Bluetooth play button while Loopify isn't playing no longer makes Android report \"Loopify Music isn't responding\"",
+    "Loopify Connect: pairing with the desktop app no longer times out when mobile data is on; the phone now announces its Wi-Fi address instead of a cellular, CLAT or VPN one"
   ],
   "contributors": [
     "PurveshShinde"

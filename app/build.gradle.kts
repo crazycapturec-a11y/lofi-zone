@@ -19,16 +19,12 @@ plugins {
 
 // vivo OriginOS Atomic Island only shows apps whose package name is on a list hardcoded in
 // com.vivo.musicwidgetmix. Build with -PvivoIslandPackage=<listed package> (for example
-// com.spotify.music, tested on OriginOS 7 / India) to install Lofi under that package.
+// com.spotify.music, tested on OriginOS 7 / India) to install Loopify under that package.
 val vivoIslandPackage = project.findProperty("vivoIslandPackage")?.toString()?.takeIf { it.isNotBlank() }
 
-// google-services.json only matches the default package, so skip Firebase for vivo builds.
-val hasGoogleServicesConfig = file("google-services.json").exists() && vivoIslandPackage == null
-
-if (hasGoogleServicesConfig) {
-  apply(plugin = "com.google.gms.google-services")
-  apply(plugin = "com.google.firebase.crashlytics")
-}
+// Firebase (google-services + Crashlytics) is intentionally not wired up: the config that
+// shipped upstream pointed at someone else's Firebase project. Add your own
+// app/google-services.json and re-enable the plugins if you want analytics/crash reporting.
 
 android {
   namespace = "echo.music.iad1tya"

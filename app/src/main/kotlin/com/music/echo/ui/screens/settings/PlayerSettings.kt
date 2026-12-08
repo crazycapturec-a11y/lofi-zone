@@ -1533,10 +1533,10 @@ fun PlayerSettings(
           ),
           Material3SettingsItem(
             icon = painterResource(R.drawable.cast_tv),
-            title = { Text("Lofi Connect (LAN Sync)") },
+            title = { Text("Loopify Connect (LAN Sync)") },
             description = {
               Text(
-                "Discover Lofi Music Desktop on your Wi-Fi for playback handoff, remote control, and podcast sync",
+                "Discover Loopify Music Desktop on your Wi-Fi for playback handoff, remote control, and podcast sync",
               )
             },
             trailingContent = {

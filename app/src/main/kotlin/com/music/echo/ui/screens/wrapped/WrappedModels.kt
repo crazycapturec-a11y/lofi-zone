@@ -372,7 +372,7 @@ data class WrappedData(
   // Slide 13: Listening Place
   val listeningPlace: ListeningPlaceProfile =
     ListeningPlaceProfile(
-      placeName = "Lofi Sound Studio",
+      placeName = "Loopify Sound Studio",
       regionLabel = "Global Rotation",
       vibeTagline = "Late-night sessions & open horizons",
       description = "Matched from your genres, listening hours, and content region.",
@@ -386,7 +386,7 @@ data class WrappedData(
       title = "Soundtracks of $yearLabel",
       subtitle = "Twelve Chapters on Repeat",
       editionLabel = "$yearLabel Edition",
-      authorLabel = "Lofi Listener",
+      authorLabel = "Loopify Listener",
       chapterCount = 1,
       pageCount = uniqueSongsCount,
       blurb = "",
@@ -408,7 +408,7 @@ data class WrappedData(
       topArtistName = topArtist?.title ?: "Your Favorite Artists",
       topArtistAvatarUrl = topArtist?.thumbnailUrl,
       artistMinutes = 0L,
-      artistMessage = "Thank you for making Lofi part of your everyday soundtrack.",
+      artistMessage = "Thank you for making Loopify part of your everyday soundtrack.",
       podcastMessage = "Keep exploring stories and voices that keep you company.",
     ),
 )

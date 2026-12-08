@@ -137,7 +137,7 @@ constructor(
       }
     }
 
-    // 1. Lofi Modern Flow (4x2)
+    // 1. Loopify Modern Flow (4x2)
     val modernComponent = ComponentName(context, EchoModernWidgetReceiver::class.java)
     val modernWidgetIds = appWidgetManager.getAppWidgetIds(modernComponent)
     if (modernWidgetIds.isNotEmpty()) {
@@ -157,7 +157,7 @@ constructor(
       }
     }
 
-    // 3. Lofi Compact Glow (2x2)
+    // 3. Loopify Compact Glow (2x2)
     val squareComponent = ComponentName(context, EchoSquareWidgetReceiver::class.java)
     val squareWidgetIds = appWidgetManager.getAppWidgetIds(squareComponent)
     if (squareWidgetIds.isNotEmpty()) {
@@ -174,7 +174,7 @@ constructor(
       }
     }
 
-    // 4. Lofi Showcase Card (4x4)
+    // 4. Loopify Showcase Card (4x4)
     val showcaseComponent = ComponentName(context, EchoShowcaseWidgetReceiver::class.java)
     val showcaseWidgetIds = appWidgetManager.getAppWidgetIds(showcaseComponent)
     if (showcaseWidgetIds.isNotEmpty()) {
@@ -194,7 +194,7 @@ constructor(
       }
     }
 
-    // 5. Lofi Slim Pill Strip (4x1)
+    // 5. Loopify Slim Pill Strip (4x1)
     val slimComponent = ComponentName(context, EchoSlimWidgetReceiver::class.java)
     val slimWidgetIds = appWidgetManager.getAppWidgetIds(slimComponent)
     if (slimWidgetIds.isNotEmpty()) {
@@ -222,7 +222,7 @@ constructor(
     val vinylDisc = createVinylDiscBitmap(cachedAlbumArt, vinylAngle, 320, false)
     val vintageVinylDisc = createVinylDiscBitmap(cachedAlbumArt, vinylAngle, 260, true)
 
-    // 6. Lofi Vinyl Square (2x2 / 3x3)
+    // 6. Loopify Vinyl Square (2x2 / 3x3)
     val vinylComponent = ComponentName(context, EchoVinylWidgetReceiver::class.java)
     val vinylWidgetIds = appWidgetManager.getAppWidgetIds(vinylComponent)
     if (vinylWidgetIds.isNotEmpty()) {
@@ -242,7 +242,7 @@ constructor(
       }
     }
 
-    // 8. Lofi Vintage Turntable (4x2)
+    // 8. Loopify Vintage Turntable (4x2)
     val vintageComponent = ComponentName(context, EchoVintageWidgetReceiver::class.java)
     val vintageWidgetIds = appWidgetManager.getAppWidgetIds(vintageComponent)
     if (vintageWidgetIds.isNotEmpty()) {
@@ -261,7 +261,7 @@ constructor(
       }
     }
 
-    // 9. Lofi Adaptive Player (2-in-1 Compact to Expanded Queue)
+    // 9. Loopify Adaptive Player (2-in-1 Compact to Expanded Queue)
     val adaptiveComponent = ComponentName(context, EchoAdaptiveWidgetReceiver::class.java)
     val adaptiveWidgetIds = appWidgetManager.getAppWidgetIds(adaptiveComponent)
     if (adaptiveWidgetIds.isNotEmpty()) {

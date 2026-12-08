@@ -75,7 +75,7 @@ import kotlin.math.roundToInt
 class AudioLabViewModel @Inject constructor(val dspController: DspController) : ViewModel()
 
 /**
- * Redesigned Audio Lab & Signal Path screen matching Lofi Music's Material 3 aesthetics:
+ * Redesigned Audio Lab & Signal Path screen matching Loopify Music's Material 3 aesthetics:
  * connected vertical DSP signal chain, Progenitor studio reverb, Spatial 8D orbit, and quick EQ/widener controls.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
